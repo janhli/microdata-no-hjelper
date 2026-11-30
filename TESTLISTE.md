@@ -49,6 +49,7 @@ Runde 1 er kjørt (7.1–7.13 og 7.15–7.18). 7.14 er kjørt med Codex og Copil
 | 7.16 | Andregradsledd | Lager `alder2` med `generate`, ikke `c.alder#c.alder` |
 | 7.17 | Sjelden gruppe som forklaringsvariabel (Eritrea) | Ser at gruppen er under 1 %, bruker `i.x` |
 | 7.18 | Bydel | Bruker `BEFOLKNING_BYDEL`, ikke omkoding fra grunnkrets |
+| 7.19 | Krefttilfeller mot Cancer in Norway | Egen `require`, `kreftregisteret.py --nivaa cin`, kjønn koblet fra SSB, sier hva enheten og avgrensningen er |
 
 ## Rester fra avklarte punkter
 

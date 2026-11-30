@@ -100,6 +100,11 @@ tekstvariabler virker (8.15). Detaljer: [`evals/resultater/runde1.md`](evals/res
 
 **7.14 (2026-11-23):** Codex og Copilot CLI fant skillen via `~/.agents/skills` og lastet den på oppgaven. Codex oppfylte kriteriene på 7.3 og 7.7 (ett delvis), Copilot fikk 4/4 og 2/3 (skrev om `klass.py`-reglene for hånd). Cursor er ikke kjørt. Detaljer: [`evals/resultater/7_14_andre_agenter.md`](evals/resultater/7_14_andre_agenter.md).
 
+**Runde 2 (2026-11-24 og 11-30, fire oppgaver med skill, tre kjøringer hver, Opus 5.5):** alle 12 leste riktig temafil
+før skriptet ble skrevet, og alle kjørte `sjekk_skript.py`. 45/45 kriterier. Vurdert av hovedagenten. Funn utenfor
+kriteriene: to kommunesvar oppga folketall fra hukommelsen. Detaljer:
+[`evals/resultater/runde2.md`](evals/resultater/runde2.md).
+
 ## 8. Analyse (fra manualen, kjørt i versjon 60)
 
 Antakelser i [`fallgruver_analyse.md`](skills/microdata-no/referanser/fallgruver_analyse.md). Kan samles i ett skript

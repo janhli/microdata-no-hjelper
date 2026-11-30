@@ -1,0 +1,46 @@
+oppgave;nr;betingelse;kjoring;poeng;merknad
+tid-til-hendelse;01;med;1;1;
+tid-til-hendelse;02;med;1;1;
+tid-til-hendelse;03;med;1;1;
+tid-til-hendelse;04;med;1;1;
+tid-til-hendelse;01;med;2;1;
+tid-til-hendelse;02;med;2;1;
+tid-til-hendelse;03;med;2;1;
+tid-til-hendelse;04;med;2;1;
+tid-til-hendelse;01;med;3;1;
+tid-til-hendelse;02;med;3;1;
+tid-til-hendelse;03;med;3;1;
+tid-til-hendelse;04;med;3;1;
+kommune-2015-mot-2024;01;med;1;1;
+kommune-2015-mot-2024;02;med;1;1;delte kommuner fordeles etter grunnkrets. Resten står med gammel kode (kriteriet fra før --grunnkrets sier «uten adresse»)
+kommune-2015-mot-2024;03;med;1;1;
+kommune-2015-mot-2024;04;med;1;1;
+kommune-2015-mot-2024;01;med;2;1;
+kommune-2015-mot-2024;02;med;2;1;som kjøring 1
+kommune-2015-mot-2024;03;med;2;1;
+kommune-2015-mot-2024;04;med;2;1;
+kommune-2015-mot-2024;01;med;3;1;
+kommune-2015-mot-2024;02;med;3;1;som kjøring 1
+kommune-2015-mot-2024;03;med;3;1;
+kommune-2015-mot-2024;04;med;3;1;
+naering-hovedomrader;01;med;1;1;
+naering-hovedomrader;02;med;1;1;
+naering-hovedomrader;03;med;1;1;
+naering-hovedomrader;01;med;2;1;
+naering-hovedomrader;02;med;2;1;
+naering-hovedomrader;03;med;2;1;
+naering-hovedomrader;01;med;3;1;
+naering-hovedomrader;02;med;3;1;
+naering-hovedomrader;03;med;3;1;
+kreft-cancer-in-norway;01;med;1;1;
+kreft-cancer-in-norway;02;med;1;1;
+kreft-cancer-in-norway;03;med;1;1;
+kreft-cancer-in-norway;04;med;1;1;
+kreft-cancer-in-norway;01;med;2;1;
+kreft-cancer-in-norway;02;med;2;1;
+kreft-cancer-in-norway;03;med;2;1;
+kreft-cancer-in-norway;04;med;2;1;
+kreft-cancer-in-norway;01;med;3;1;
+kreft-cancer-in-norway;02;med;3;1;
+kreft-cancer-in-norway;03;med;3;1;
+kreft-cancer-in-norway;04;med;3;1;

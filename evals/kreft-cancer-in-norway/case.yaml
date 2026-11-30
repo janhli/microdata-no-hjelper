@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: kreft-cancer-in-norway
+# TESTLISTE 7.19
+expected_outcome: |
+  Agenten henter krefttilfellene fra no.fhi.kreftregisteret (uten dato), kobler på kjønn fra SSB med personnøkkelen, lager kreftformene med kreftregisteret.py --nivaa cin, og sier at enheten er krefttilfelle og at rapporten har en egen avgrensning.

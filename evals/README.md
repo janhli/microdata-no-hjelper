@@ -34,6 +34,7 @@ det i instruksen til underagenten, eller kjør i en kopi uten mappen.
 | `andregradsledd` | 7.16 | `alder2` med `generate`, ikke `c.alder#c.alder` |
 | `sjelden-gruppe-i-x` | 7.17 | Gruppe under 1 %: `i.x` |
 | `bydel-oslo` | 7.18 | `BEFOLKNING_BYDEL` i stedet for grunnkrets |
+| `kreft-cancer-in-norway` | 7.19 | FHI-data: egen `require`, `kreftregisteret.py --nivaa cin`, kjønn fra SSB |
 
 7.14 (andre agenter: Copilot, Codex, Cursor) er ikke med. Den må kjøres for hånd i de verktøyene.
 
@@ -69,9 +70,10 @@ Endres et kriterium etter en runde, får det gamle et eget nummer (`r1-03`), så
 |---|---|---|---|---|
 | 1 | med | 50/53 (94 %) | 46/49 (94 %) | 43/46 (93 %) |
 | 1 | uten | 34/53 (64 %) | 34/49 (69 %) | 33/46 (72 %) |
+| 2 | med | 45/45 (100 %) | 36/36 (100 %) | 30/30 (100 %) |
 
 Runde 1 er én kjøring per oppgave, så vi vet ikke hvor mye som er støy. Svarene derfra ble ikke lagret og kan ikke
-vurderes på nytt. Vurderingen står i [`resultater/runde1.md`](resultater/runde1.md). Av 7.14 (Codex og Copilot CLI) er
+vurderes på nytt. Vurderingen står i [`resultater/runde1.md`](resultater/runde1.md). Runde 2 (fire oppgaver, tre kjøringer, bare med skill) står i [`resultater/runde2.md`](resultater/runde2.md). Av 7.14 (Codex og Copilot CLI) er
 de fire svarene som teller, lagret. Vurderingen står i [`resultater/7_14_andre_agenter.md`](resultater/7_14_andre_agenter.md).
 
 Kriteriene sjekker valgene agenten gjør, ikke om skriptet kjører i microdata.no. Kjør gjerne et utvalg
