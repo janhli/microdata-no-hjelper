@@ -102,6 +102,27 @@ Denne filen gjelder alle skript. Les i tillegg hele temafilen når skriptet bruk
   husholdningsstørrelse. Ta dem ut med `drop if sysmiss(<BEFOLKNING_PERS_I_HUSHNR>)` før `collapse`, ellers
   får du «husholdninger» med 30–40 barn.
 
+### Sykehjemsbeboere er bare delvis registrert som institusjon
+- **Symptom:** Andelen eldre som ikke er i privathusholdning (`INNTEKT_KODE_PRIVATHUSH1 = '0'`, eller uten
+  `BEFOLKNING_PERS_I_HUSHNR`) er langt lavere enn andelen på sykehjem i SSBs pleie- og omsorgsstatistikk
+  (versjon 60, november 2026).
+- **Årsak:** Mange sykehjemsbeboere er registrert som privathusholdning, enten med adresse i sykehjemsbygget
+  eller med den gamle hjemmeadressen. `BOFORHOLD_*` gjelder bare privathusholdninger, så bygningstype
+  721/722/729 (sykehjem, aldershjem) i `BOFORHOLD_BYGNINGSTYPE` finnes bare for dem. Microdata.no har ikke
+  IPLOS eller KPR.
+- **Løsning:** Bruk en bred definisjon: ikke privathusholdning *eller* `BOFORHOLD_BYGNINGSTYPE` 721/722/729.
+  Sammenlign nivået med SSB. Beboere med hjemmeadresse fanges ikke opp. Bruk derfor målet til å sammenligne
+  grupper, ikke til å anslå hvor mange som bor på sykehjem. (Utkast: det er ikke sjekket hvor nær
+  SSB den brede definisjonen kommer.)
+
+### Nyankomne flyktninger regnes som «ikke privathusholdning»
+- **Symptom:** Innvandrere med kort botid, f.eks. fra Ukraina etter 2022, har høy andel «institusjon» i
+  `INNTEKT_KODE_PRIVATHUSH1`, også i aldersgrupper der nesten ingen andre bor på institusjon (versjon 60,
+  november 2026).
+- **Årsak (sannsynlig):** Asylmottak og annen felles innkvartering er felleshusholdninger.
+- **Løsning:** Når «ikke privathusholdning» brukes som mål for institusjonsomsorg, holdes de som kom de siste
+  årene utenfor (`BEFOLKNING_FORSTDATO`). Alternativt vises de som en egen gruppe.
+
 ## Datoer og import
 
 ### Datoer ved import må ligge innenfor dekningen
