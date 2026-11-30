@@ -111,15 +111,17 @@ Denne filen gjelder alle skript. Les i tillegg hele temafilen når skriptet bruk
   721/722/729 (sykehjem, aldershjem) i `BOFORHOLD_BYGNINGSTYPE` finnes bare for dem. Microdata.no har ikke
   IPLOS eller KPR.
 - **Løsning:** Bruk en bred definisjon: ikke privathusholdning *eller* `BOFORHOLD_BYGNINGSTYPE` 721/722/729.
-  Sammenlign nivået med SSB. Beboere med hjemmeadresse fanges ikke opp. Bruk derfor målet til å sammenligne
-  grupper, ikke til å anslå hvor mange som bor på sykehjem. (Utkast: det er ikke sjekket hvor nær
-  SSB den brede definisjonen kommer.)
+  Også den brede definisjonen ligger langt under SSBs nivå, fordi beboere med hjemmeadresse ikke fanges opp
+  (versjon 60, november 2026). Bruk derfor målet til å sammenligne grupper, ikke til å anslå hvor mange
+  som bor på sykehjem.
 
 ### Nyankomne flyktninger regnes som «ikke privathusholdning»
 - **Symptom:** Innvandrere med kort botid, f.eks. fra Ukraina etter 2022, har høy andel «institusjon» i
   `INNTEKT_KODE_PRIVATHUSH1`, også i aldersgrupper der nesten ingen andre bor på institusjon (versjon 60,
   november 2026).
-- **Årsak (sannsynlig):** Asylmottak og annen felles innkvartering er felleshusholdninger.
+- **Årsak:** Asylmottak og annen felles innkvartering er felleshusholdninger. Bekreftet ved å sammenligne
+  innvandrere som kom etter 2022 med dem som kom tidligere: andelen «institusjon» var mange ganger
+  høyere blant de nyankomne (versjon 60, november 2026).
 - **Løsning:** Når «ikke privathusholdning» brukes som mål for institusjonsomsorg, holdes de som kom de siste
   årene utenfor (`BEFOLKNING_FORSTDATO`). Alternativt vises de som en egen gruppe.
 
@@ -183,6 +185,15 @@ Denne filen gjelder alle skript. Les i tillegg hele temafilen når skriptet bruk
 - **Symptom:** «Feil ved hendelse_b): Syntaksfeil» for `tabulate gr, summarize(a b) mean`.
 - **Løsning:** Én `tabulate` per variabel. For flere variabler i samme tabell: `summarize a b` med `if`
   per gruppe, eller `collapse (mean) a b, by(gr)` på en kopi av datasettet. Versjon 60, 2026-11-19.
+
+### Treveistabeller: den midterste variabelen blir kolonner
+- **Symptom:** `tabulate gruppe alder dummy, rowpct` viser ikke andelen med `dummy = 1` per gruppe og
+  alder. Den viser i stedet fordelingen på aldersgrupper innen hver kombinasjon av gruppe og dummy
+  (versjon 60, november 2026).
+- **Årsak:** Med tre variabler blir den første og den siste til rader (`gruppe` × `dummy`), og den midterste
+  til kolonner. `rowpct` regnes over den midterste variabelen.
+- **Løsning:** Legg variabelen du vil ha andeler av, i midten: `tabulate gruppe dummy alder, rowpct` gir
+  rader `gruppe` × `alder` og kolonnene `dummy` 0/1.
 
 ### `Frekvens` i `tabulate gr, summarize(x) mean freq` er antall enheter
 - Frekvensen er antall enheter i datasettet (f.eks. kvinner), ikke summen av x. Ta med `sum` når x
