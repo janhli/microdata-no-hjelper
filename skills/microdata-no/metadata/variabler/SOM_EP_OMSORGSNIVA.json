@@ -19,13 +19,17 @@
   "variableRole": "Measure",
   "representedVariables": [
    {
-    "description": "Omsorgsnivå, knyttet til episode ved somatiske sykehus. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://helsedata.no/)",
+    "description": "Omsorgsnivå knyttet til episode ved somatiske sykehus og klinikker. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://www.helsedata.no/variabelutforsker/?kildeIds=e6b863c9-8269-4e10-a80b-a818d0251082&search=V_NPR.OMSORGSNIVA&variabelId=2855b675-b28b-4363-a5db-c7ad62854844&datasamlingId=7660a95f-5901-4127-a1c3-02cfc09d0cb5).",
     "validPeriod": {
      "start": 13879,
      "stop": 14609
     },
     "valueDomain": {
      "codeList": [
+      {
+       "category": "Ugyldig verdi - ikke treff mot kodeverk",
+       "code": "0"
+      },
       {
        "category": "Døgnopphold",
        "code": "1"
@@ -39,10 +43,6 @@
        "code": "3"
       },
       {
-       "category": "Ugyldig verdi - ikke treff mot kodeverk",
-       "code": "0"
-      },
-      {
        "category": "Ikke rapportert (missing)",
        "code": "NA"
       }
@@ -54,7 +54,7 @@
     }
    },
    {
-    "description": "Omsorgsnivå, knyttet til episode ved somatiske sykehus. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://helsedata.no/)",
+    "description": "Omsorgsnivå knyttet til episode ved somatiske sykehus og klinikker. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://www.helsedata.no/variabelutforsker/?kildeIds=e6b863c9-8269-4e10-a80b-a818d0251082&search=V_NPR.OMSORGSNIVA&variabelId=2855b675-b28b-4363-a5db-c7ad62854844&datasamlingId=7660a95f-5901-4127-a1c3-02cfc09d0cb5).",
     "validPeriod": {
      "start": 14610,
      "stop": 16800
@@ -68,7 +68,7 @@
       "remove": [],
       "reorder": [],
       "replace": {
-       "2": {
+       "3": {
         "category": "Poliklinisk konsultasjon/kontakt",
         "code": "3"
        }
@@ -78,7 +78,7 @@
     }
    },
    {
-    "description": "Omsorgsnivå, knyttet til episode ved somatiske sykehus. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://helsedata.no/)",
+    "description": "Omsorgsnivå knyttet til episode ved somatiske sykehus og klinikker. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://www.helsedata.no/variabelutforsker/?kildeIds=e6b863c9-8269-4e10-a80b-a818d0251082&search=V_NPR.OMSORGSNIVA&variabelId=2855b675-b28b-4363-a5db-c7ad62854844&datasamlingId=7660a95f-5901-4127-a1c3-02cfc09d0cb5).",
     "validPeriod": {
      "start": 16801,
      "stop": 17531
@@ -93,7 +93,7 @@
       "reorder": [],
       "replace": {},
       "insert": {
-       "3": {
+       "4": {
         "category": "Poliklinisk kontakt for inneliggende pasient",
         "code": "8"
        }
@@ -102,7 +102,7 @@
     }
    },
    {
-    "description": "Omsorgsnivå, knyttet til episode ved somatiske sykehus. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://helsedata.no/)",
+    "description": "Omsorgsnivå knyttet til episode ved somatiske sykehus og klinikker. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://www.helsedata.no/variabelutforsker/?kildeIds=e6b863c9-8269-4e10-a80b-a818d0251082&search=V_NPR.OMSORGSNIVA&variabelId=2855b675-b28b-4363-a5db-c7ad62854844&datasamlingId=7660a95f-5901-4127-a1c3-02cfc09d0cb5).",
     "validPeriod": {
      "start": 17532,
      "stop": 18992
@@ -116,7 +116,7 @@
       "remove": [],
       "reorder": [],
       "replace": {
-       "3": {
+       "4": {
         "category": "Poliklinisk kontakt for inneliggende pasient for stråleterapi",
         "code": "8"
        }
@@ -126,7 +126,7 @@
     }
    },
    {
-    "description": "Omsorgsnivå, knyttet til episode ved somatiske sykehus. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://helsedata.no/)",
+    "description": "Omsorgsnivå knyttet til episode ved somatiske sykehus og klinikker. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://www.helsedata.no/variabelutforsker/?kildeIds=e6b863c9-8269-4e10-a80b-a818d0251082&search=V_NPR.OMSORGSNIVA&variabelId=2855b675-b28b-4363-a5db-c7ad62854844&datasamlingId=7660a95f-5901-4127-a1c3-02cfc09d0cb5).",
     "validPeriod": {
      "start": 18993
     },
@@ -139,7 +139,7 @@
       "remove": [],
       "reorder": [],
       "replace": {
-       "3": {
+       "4": {
         "category": "Poliklinisk kontakt inneliggende pasient stråleterapi, radiologi, NM",
         "code": "8"
        }

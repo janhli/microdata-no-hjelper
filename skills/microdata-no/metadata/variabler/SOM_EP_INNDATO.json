@@ -19,7 +19,7 @@
   "variableRole": "Measure",
   "representedVariables": [
    {
-    "description": "Inndato knyttet til episode ved somatiske sykehus. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://helsedata.no/)",
+    "description": "Inndato knyttet til episode ved somatiske sykehus og klinikker. For mer informasjon om variabelen, gå inn på variabelutforskeren på [Helsedata.no](https://www.helsedata.no/variabelutforsker/?kildeIds=e6b863c9-8269-4e10-a80b-a818d0251082&search=V_NPR.INNDATO&variabelId=58f81263-740b-4e53-881b-43bbc8bb68a4&datasamlingId=7660a95f-5901-4127-a1c3-02cfc09d0cb5).",
     "validPeriod": {
      "start": -25567,
      "stop": 20755

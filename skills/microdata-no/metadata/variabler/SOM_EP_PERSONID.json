@@ -25,7 +25,7 @@
   },
   "representedVariables": [
    {
-    "description": "Pseudonymisert personidentifikator ved somatiske sykehus og klinikker. Brukes som koblingsnøkkel for å knytte NPR-Episoder til Person",
+    "description": "Pseudonymisert personidentifikator ved somatiske sykehus og klinikker. Brukes som koblingsnøkkel for å knytte NPR-Episoder til Person.",
     "validPeriod": {
      "start": -25567,
      "stop": 20754
