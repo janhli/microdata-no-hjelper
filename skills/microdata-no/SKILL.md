@@ -176,6 +176,10 @@ og si fra om forutsetningene (f.eks. parallelle trender i diff-in-diff, instrume
 4. Sett en `textblock` ... `endblock` (Markdown) med tittel og en kort lesehjelp foran hver
    `tabulate`, `summarize` og `regress`. Ikke legg tabeller med tittel inne i `for`-løkker. Skriv dem
    ut for hvert år, så årstallet kan stå i tittelen. Avslutt skriptet med `citation`.
+   Kontrolltall (publiserte tall brukeren kan sammenligne med, f.eks. «SSB tabell 07459: 5 594 340») skal
+   bare komme fra en kilde du har slått opp: skillens filer eller en side du har lest. Ellers skriver du hvor
+   tallet finnes («sammenlign totalen med SSB tabell 07459 for 1.1.2015»), uten tall. Et tall fra hukommelsen
+   med tabellnummer ser kontrollert ut, og kan få et feil skript til å se riktig ut.
 5. Kjør `python verktoy/sjekk_skript.py <fil>` før du leverer (`-` leser skriptet fra stdin). Den finner
    variabler som ikke finnes, datoer utenfor dekningen, pseudonymer i uttrykk, `median`/`sd`, `c.x#c.x`,
    funksjonsnavn som navn og manglende ansvarslinje eller `citation`. Rett alle feil. Advarslene er ting du
