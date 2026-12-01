@@ -4,7 +4,7 @@
 
 ## Sjekkliste
 
-- [ ] Ingen resultater eller tall fra registerdata (bare kode, feilmeldinger og beskrivelser)
+- [ ] Resultater fra microdata.no er aggregerte, med datalagerversjon og dato (se CONTRIBUTING.md)
 - [ ] Fallgruver: følger formatet symptom / årsak / løsning, med datalagerversjon hvis relevant
 - [ ] Kodesnutter: har toppseksjon, er frittstående og har kategori for ukjent
 - [ ] Status er satt ærlig (`testet` / `testet i større skript` / `utkast`), med versjon og måned

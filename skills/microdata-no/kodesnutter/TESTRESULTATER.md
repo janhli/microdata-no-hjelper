@@ -3,6 +3,8 @@
 Her står hva som kom ut da snuttene ble kjørt i microdata.no, og hva resultatene er kontrollert mot.
 Statuslinjen i hver snutt sier *at* den er testet. Denne filen sier *hva* testen viste.
 
+**Kilde for tallene:** Analysene er gjennomført i microdata.no med datagrunnlag fra SSB (registerdata). Datalagerversjon og dato står ved hvert resultat.
+
 Kildene er toppseksjonene i snuttene (`Kontroll:`), [`TESTLOGG.md`](../../../TESTLOGG.md) del 5 og
 git-historikken. Når en snutt kjøres på nytt, oppdaterer du statuslinjen i snutten og raden her.
 

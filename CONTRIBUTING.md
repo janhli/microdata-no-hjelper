@@ -35,10 +35,16 @@ Kodesnutter ligger i [`skills/microdata-no/kodesnutter/`](skills/microdata-no/ko
 Har du kjørt en snutt som står som `utkast` eller `testet i større skript` uten feil? Send en liten
 pull request som oppgraderer statuslinjen. Det er et svært nyttig bidrag.
 
-## Viktig: ingen registerdata
+## Resultater fra microdata.no
 
-Ikke legg inn resultater eller tall fra microdata.no i issues eller pull requests, bare kode,
-feilmeldinger og beskrivelser. Tabeller fra analysemiljøet er underlagt microdata.no sine vilkår.
+Aggregerte resultater fra microdata.no (antall, andeler, koeffisienter) kan legges inn i issues, pull
+requests, `TESTLOGG.md` og `kodesnutter/TESTRESULTATER.md`. De er nyttige for å vise at en fallgruve eller
+snutt er testet. Oppgi datalagerversjon og dato, og microdata.no som kilde, slik
+[sluttbrukeravtalen og referansekravene](https://www.microdata.no/kildehenvisning) krever (kommandoen `citation`
+lager teksten). Ikke legg inn opplysninger om enkeltpersoner eller lister over enheter, og ikke resultater som
+er laget for å finne igjen enheter. Bakveisidentifisering er ikke tillatt etter avtalen.
+
+Tallene hører hjemme i TESTLOGG og TESTRESULTATER. Fallgruvene beskriver regelen, uten tallene.
 
 ## Metadata og manual
 

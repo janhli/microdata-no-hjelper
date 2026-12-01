@@ -4,6 +4,9 @@ Avklarte punkter fra [`TESTLISTE.md`](TESTLISTE.md), med tallene fra kjøringene
 filene og endres ikke. Reglene som følger av testene, står i fallgruvefilene
 ([`fallgruver.md`](skills/microdata-no/referanser/fallgruver.md) og temafilene).
 
+**Kilde for tallene:** Analysene er gjennomført i microdata.no med datagrunnlag fra SSB (registerdata)
+og FHI (Kreftregisteret og Norsk pasientregister). Datalagerversjon og dato står ved hvert resultat.
+
 ## 1. `recode`-oppførsel (avklarer flere verktøy samtidig)
 
 Bruk ett lite skript med `import fdb/BEFOLKNING_KOMMNR_FORMELL 2024-01-01 as kommune` og `generate x = kommune`.

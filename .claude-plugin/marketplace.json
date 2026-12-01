@@ -1,11 +1,24 @@
 {
   "name": "microdata-no-hjelper",
-  "owner": { "name": "Jan Hiroshi Lintvedt" },
+  "owner": {
+    "name": "Jan Hiroshi Lintvedt"
+  },
   "plugins": [
     {
       "name": "microdata-no",
-      "source": "./",
-      "description": "Hjelp til skript for microdata.no: lokal variabelkatalog, kodelister, manual og en felles samling fallgruver."
+      "source": "./skills/microdata-no",
+      "description": "Hjelp til skript for microdata.no: lokal variabelkatalog, kodelister, manual og en felles samling fallgruver.",
+      "author": {
+        "name": "Jan Hiroshi Lintvedt"
+      },
+      "license": "MIT",
+      "keywords": [
+        "microdata.no",
+        "ssb",
+        "sikt",
+        "registerdata",
+        "statistikk"
+      ]
     }
   ]
 }

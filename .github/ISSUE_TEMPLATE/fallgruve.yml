@@ -15,7 +15,7 @@ body:
     attributes:
       label: Minimal kode som gir feilen
       render: text
-      description: Ikke lim inn resultater med tall fra registerdata, bare kode og feilmeldinger.
+      description: Koden og feilmeldingen. Aggregerte resultater kan tas med, men ikke opplysninger om enkeltpersoner.
   - type: textarea
     id: losning
     attributes:

@@ -57,7 +57,8 @@ I Gemini CLI må skills foreløpig slås på i innstillingene. Sjekk at skillen 
 /plugin install microdata-no@microdata-no-hjelper
 ```
 
-Eller lenk mappen til `~/.claude/skills/microdata-no` som over.
+Eller lenk mappen til `~/.claude/skills/microdata-no` som over. Pluginen installerer bare mappen
+`skills/microdata-no`, ikke testene, evalueringene eller testloggen.
 
 **claude.ai:** Last ned repoet, pakk mappen `skills/microdata-no` som zip og last den opp under
 Settings → Capabilities → Skills.
@@ -101,7 +102,7 @@ Vedlikeholdere står i [`.github/CODEOWNERS`](.github/CODEOWNERS).
 ## Kilder og kreditering
 
 - Variabelmetadata og manual: [microdata.no](https://microdata.no/) (SSB og Sikt). Innholdet tilhører
-  dem og er hentet fra de åpne sidene. <!-- TODO: avklar lisens før publisering -->
+  dem og er hentet fra de åpne sidene.
 - Kreftformer og verdier for `no.fhi.kreftregisteret`: Kreftregisterets metadatabase
   [ELVIS](https://metadata.kreftregisteret.no) (FHI), hentet med `verktoy/kreftregisteret.py hent`.
 - Kreftformene i Cancer in Norway (`metadata/fhi/kreftregisteret/cancer_in_norway.csv`): tabell 2.3 i
@@ -112,3 +113,9 @@ Vedlikeholdere står i [`.github/CODEOWNERS`](.github/CODEOWNERS).
   er bare lenket til, ikke kopiert (repoet har ingen lisens).
 
 Dette er et uoffisielt fellesskapsprosjekt og ikke tilknyttet SSB eller Sikt.
+
+## Lisens
+
+Koden og teksten som er skrevet for prosjektet (verktøy, kodesnutter, fallgruver, `SKILL.md`, tester), har
+[MIT-lisens](LICENSE). Lisensen gjelder ikke innholdet som er hentet fra andre kilder til
+`skills/microdata-no/metadata/` (se over). Det tilhører eierne.
