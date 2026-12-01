@@ -7,7 +7,7 @@
  "no.fhi.npr": {
   "label": "FHI (Norsk pasientregister)",
   "description": "Databank for FHI (Norsk pasientregister)",
-  "version": "1.0.0.0"
+  "version": "1.0.1.0"
  },
  "no.ssb.fdb": {
   "label": "SSB (registerdata)",
