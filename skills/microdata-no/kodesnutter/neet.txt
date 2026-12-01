@@ -1,6 +1,6 @@
 // =====================================================================
 // NEET: unge 15–29 år utenfor arbeid, utdanning og arbeidsmarkedstiltak
-// Status:    testet (no.ssb.fdb:60, 2026-11)
+// Status:    testet (no.ssb.fdb:60, 2026-12)
 // Variabler: ARBSTATUS_PERS_NEET (status, 4. kvartal; 2008-11-16 til 2024-11-16), '1' = NEET, '0' = ikke
 //            https://microdata.no/discovery/variable/no.ssb.fdb/60/ARBSTATUS_PERS_NEET
 //            ARBSTATUS_PERS_STATUS8 (prioritert arbeidsstyrkestatus, samme dato)
@@ -21,7 +21,8 @@
 //            fylke     – bostedsfylke (2024-inndelingen) med navn, '99' uoppgitt
 //            innv      – '1' innvandrer, '2' resten (som SSB tabell 12423), '9' ukjent
 // Tillegg:   utdniv    – registrert utdanningsnivå fra NUDB_BU: '1' grunnskole, '2' videregående (inkl.
-//                        fagskole), '3' universitet/høgskole, '9' uoppgitt/ingen
+//                        fagskole), '3' universitet/høgskole, '9' uoppgitt/ingen. 15–16-åringer uten
+//                        registrert utdanning er satt til grunnskolenivå, som hos SSB
 // Definisjon (SSB): NEET er bosatte 15–29 år som ikke er sysselsatt, under ordinær utdanning eller på
 //            arbeidsmarkedstiltak. Måletidspunkt 3. uke i november. Testet med hovedstatus (de fire første
 //            sifrene i STATUS8): ikke NEET er sysselsatte (0808, 0816, 0832, 1608), ordinær utdanning (4008)
@@ -32,7 +33,8 @@
 //            102 977 NEET av 1 044 100 (SSB 102 976 av 1 044 101). Ledige 11 659 (11 656), AAP/uføre 27 131
 //            (27 134), ukjent og andre 64 185 (64 186). Alder, kjønn, alle 15 fylker og innvandrere/resten
 //            innen 0,1 prosentpoeng. Ukjent status er 54 420 (53 % av NEET). Utdanning avviker, se under.
-//            Kategorien ukjent ('9' i aldgr og innv, '99' i fylke) er lagt til etter kontrollkjøringen.
+//            Kjørt på nytt 2026-12-01 med kategorien ukjent ('9' i aldgr og innv, '99' i fylke) og regelen for
+//            15–16-åringer: samme tall, og ukjent er tom eller nesten tom (28 personer i innv).
 // Fallgruver:
 //   - Variabelen dekker bare til 2024-11-16 (versjon 60). Det finnes ikke NEET for 2025 i microdata.no,
 //     selv om SSB har publisert foreløpige tall.
@@ -49,10 +51,11 @@
 //   - Registerdata gir en større NEET-gruppe enn Arbeidskraftundersøkelsen (AKU). Internasjonale
 //     sammenligninger bruker AKU. Halvparten av NEET-gruppen har ukjent status: de finnes ikke i registrene
 //     over arbeid, utdanning og ytelser (utvandret uten å melde fra, svart arbeid, utdanning i utlandet mv.).
-//   - Tilleggsanalysen viser registrert utdanning per 1.8.2024. SSB bruker 1. oktober, imputerer utdanningsnivå
-//     for innvandrere med uoppgitt nivå og koder mange 15- og 16-åringer som grunnskoleutdannet før de har
-//     fullført. Vis antall med uoppgitt eller ingen utdanning og bruk de publiserte tallene hvis du trenger
-//     SSBs utdanningsfordeling. Se TESTRESULTATER.md for forskjellene.
+//   - Tilleggsanalysen viser registrert utdanning per 1.8.2024. SSB bruker 1. oktober og imputerer
+//     utdanningsnivå for innvandrere med uoppgitt nivå. Snutten setter, som SSB, 15- og 16-åringer uten
+//     registrert utdanning til grunnskolenivå (SSB gjør det for de fleste 15-åringene og en del 16-åringer).
+//     De som fortsatt har uoppgitt nivå, er for det meste innvandrere. Vis antall med uoppgitt eller ingen
+//     utdanning og bruk de publiserte tallene hvis du trenger SSBs utdanningsfordeling. Se TESTRESULTATER.md.
 // =====================================================================
 
 require no.ssb.fdb:60 as fdb
@@ -104,6 +107,8 @@ generate utdniv = '9'
 replace utdniv = '1' if utd1 == '1' | utd1 == '2'
 replace utdniv = '2' if utd1 == '3' | utd1 == '4' | utd1 == '5'
 replace utdniv = '3' if utd1 == '6' | utd1 == '7' | utd1 == '8'
+// 15–16-åringer uten registrert utdanning regnes som grunnskoleutdannet, som hos SSB
+replace utdniv = '1' if utdniv == '9' & (alder == 15 | alder == 16)
 define-labels utdnivtxt '1' 'Grunnskolenivå' '2' 'Videregående nivå (inkl. fagskole)' '3' 'Universitet og høgskole' '9' 'Uoppgitt eller ingen'
 assign-labels utdniv utdnivtxt
 
@@ -161,10 +166,10 @@ tabulate innv neet, rowpct
 
 textblock
 ## Tilleggsanalyse: antall etter registrert utdanningsnivå
-Tabellen bruker registrert utdanning fra `NUDB_BU` per 1.8.2024. SSBs tabell 12423 bruker 1. oktober,
-beregner utdanningsnivå for innvandrere med uoppgitt nivå og koder mange 15- og 16-åringer som å ha
-fullført grunnskolen. Kategorien «Uoppgitt eller ingen» omfattet 104 911 her mot 7 417 hos SSB i
-kontrollkjøringen. [SSBs metodebeskrivelse](https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/tilknytning-til-arbeid-utdanning-og-velferdsordninger/#om-statistikken)
+Tabellen bruker registrert utdanning fra `NUDB_BU` per 1.8.2024. 15- og 16-åringer uten registrert
+utdanning er regnet som grunnskoleutdannet, som hos SSB. SSBs tabell 12423 bruker 1. oktober og beregner
+utdanningsnivå for innvandrere med uoppgitt nivå. Kategorien «Uoppgitt eller ingen» omfattet 41 238 her
+(for det meste innvandrere) mot 7 417 hos SSB i kontrollkjøringen 2026-12-01. [SSBs metodebeskrivelse](https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/tilknytning-til-arbeid-utdanning-og-velferdsordninger/#om-statistikken)
 endblock
 tabulate utdniv neet
 

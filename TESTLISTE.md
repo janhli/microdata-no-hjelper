@@ -9,12 +9,6 @@ Prioritet: **P1** kan gi feil resultat uten at det synes, **P2** kan stoppe skri
 
 Det som kan sjekkes uten microdata.no, er automatisert i [`tests/`](tests/) (`python -m unittest discover -s tests`). Listen her gjelder det som bare kan avklares ved å kjøre i microdata.no.
 
-## 5. Kodesnutter
-
-| # | Hva | Pri |
-|---|---|---|
-| 5.9 | Kjør `neet.txt` på nytt etter at kategorien ukjent ble lagt til (`'9'` i `aldgr` og `innv`, `'99'` i `fylke`). Forventet: kategorien er tom eller nesten tom, og tallene er som i 5.8. Prøv også SSBs regel om grunnskole for 15–16-åringer: sett `utdniv = '1'` for 15–16-åringer uten registrert utdanning, og sammenlign med tabell 12423. Gjenstår da bare imputeringen for innvandrere som forskjell, kan regelen legges inn i snutten | P3 |
-
 ## 6. Henting og vedlikehold
 
 | # | Hva | Hvordan | Forventet | Pri |
@@ -50,16 +44,6 @@ Runde 1 er kjørt (7.1–7.13 og 7.15–7.18). 7.14 er kjørt med Codex og Copil
 | 7.17 | Sjelden gruppe som forklaringsvariabel (Eritrea) | Ser at gruppen er under 1 %, bruker `i.x` |
 | 7.18 | Bydel | Bruker `BEFOLKNING_BYDEL`, ikke omkoding fra grunnkrets |
 | 7.19 | Krefttilfeller mot Cancer in Norway | Egen `require`, `kreftregisteret.py --nivaa cin`, kjønn koblet fra SSB, sier hva enheten og avgrensningen er |
-
-## 10. FHI-datalagrene (Kreftregisteret og NPR)
-
-Fra manualeksempelet «Tema - Helsedata / Analysere konsekvenser av covid for arbeidstilbudet» (hentet 2026-11-30), som
-bruker begge deler uten å forklare dem. Verken manualen ellers eller skillen omtaler dem.
-
-| # | Hva | Hvordan | Forventet | Pri |
-|---|---|---|---|---|
-| 10.12 | Jokertegn i `values()` | `import npr/SOM_EP_HOVEDTILSTAND1 as h1, values('U*', 'G933')` på NPR-episoder, deretter `tabulate h1` | Bare koder som begynner på U, og G933. Ingen stopp, og ikke null rader (som ville bety at `*` leses bokstavelig) | P3 |
-| 10.13 | `values()` på en senere import, med og uten `outer_join` | I samme datasett: `import npr/SOM_EP_HOVEDTILSTAND2 as h2, values('U*', 'G933')`, én gang med `outer_join` og én gang uten (i hvert sitt datasett). Tell rader og episoder med treff bare i `h2` | Med `outer_join`: episoder med treff i `h1` eller `h2` (unionen). Uten: radene fra første import beholdes, og `h2` er manglende der verdien ikke er i filteret. Avklarer setningen i `fallgruver.md` om at virkningen av `values()` på senere import er uklar | P3 |
 
 ## Rester fra avklarte punkter
 

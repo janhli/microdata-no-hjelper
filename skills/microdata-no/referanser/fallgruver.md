@@ -58,11 +58,11 @@ Denne filen gjelder alle skript. Les i tillegg hele temafilen når skriptet bruk
   (4008) og tiltak (3208, 3216 tiltakspenger, 3240 introduksjonsprogram, 4816) er utenfor NEET. Dagpenger (3224)
   og sykepenger (4808) er NEET. Snutten `arbeidsstyrkestatus.txt` legger dagpenger i «andre», ikke i ledig.
 - Over halvparten av NEET-gruppen har ukjent status (7208).
-- NEET etter registrert utdanning fra `NUDB_BU` er en tilleggsanalyse. Langt flere har uoppgitt eller ingen
-  utdanning enn i tabell 12423. Snutten bruker 1. august. SSB bruker 1. oktober, imputerer
-  utdanningsnivå for innvandrere med uoppgitt nivå og koder de fleste 15-åringene og en del 16-åringer som å
-  ha fullført grunnskolen. Vis antallet med uoppgitt eller ingen utdanning når du bruker `NUDB_BU`, og bruk
-  tabell 12423 hvis du trenger de publiserte tallene. [SSBs metodebeskrivelse](https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/tilknytning-til-arbeid-utdanning-og-velferdsordninger/#om-statistikken)
+- NEET etter registrert utdanning fra `NUDB_BU` er en tilleggsanalyse. SSB koder de fleste 15-åringene og en
+  del 16-åringer som å ha fullført grunnskolen. Snutten setter 15–16-åringer uten registrert utdanning til
+  grunnskolenivå. Da er de som fortsatt har uoppgitt nivå, for det meste innvandrere, som SSB imputerer nivået
+  for (TESTLOGG 5.9). Snutten bruker 1. august, SSB 1. oktober. Vis antallet med uoppgitt eller ingen
+  utdanning når du bruker `NUDB_BU`, og bruk tabell 12423 hvis du trenger de publiserte tallene. [SSBs metodebeskrivelse](https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/tilknytning-til-arbeid-utdanning-og-velferdsordninger/#om-statistikken)
 - Dekker bare til 2024-11-16. Brudd mellom 2014 og 2015.
 
 ### Sektor finnes ikke etter 2019
@@ -119,8 +119,15 @@ Denne filen gjelder alle skript. Les i tillegg hele temafilen når skriptet bruk
 
 ### Importfiltre: `values()` og `values_from()` (fra juli 2026)
 - `import ..., values("0301", "4601")` importerer bare enheter med disse kodene. Bruk det på den
-  **første** importen i et datasett, der filteret bestemmer populasjonen. Ved senere import er det
-  uklart om det filtrerer eller bare gir manglende verdier, så der brukes `keep if`.
+  **første** importen i et datasett, der filteret bestemmer populasjonen.
+- **På en senere import avgrenser ikke `values()` populasjonen.** Alle radene fra før beholdes, og verdiene
+  utenfor filteret ble manglende i testen. `sysmiss(x)` blander da «annen verdi» og «ingen verdi». Avgrens
+  med `keep if`. Med `outer_join` (`import ..., values(...) outer_join`) legges enhetene med verdier i filteret
+  til, og datasettet blir unionen (f.eks. diagnosen i hovedtilstand 1 *eller* 2).
+- **Jokertegn:** `values('U*')` tar alle koder som begynner på U, også ugyldige koder og koder du ikke mener
+  (i NPR resistens og beredskapskoder, ikke bare covid). Skriv kodene ut, eller avgrens med `inlist()` etterpå.
+  Ikke testet med `*` andre steder enn sist, med SSB-variabler eller med `import-event`.
+- Testet med NPR-episoder (versjon 60 / NPR 1, 2026-12-01, TESTLOGG 10.12–10.13).
 - `import <nøkkelvariabel>, values_from(datasett)` importerer bare rader der nøkkelverdien finnes som
   enhet i datasettet. Det fungerer for variabler med keyType PERSON (`BEFOLKNING_MOR_FNR`,
   `BEFOLKNING_FAR_FNR`, `ARBEIDSFORHOLD_PERSON`). Eksempel for barn av en mødrepopulasjon:

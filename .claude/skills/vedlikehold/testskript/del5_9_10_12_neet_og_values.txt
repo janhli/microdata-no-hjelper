@@ -1,6 +1,6 @@
 // =====================================================================
 // Testskript: TESTLISTE 5.9 (neet.txt på nytt, grunnskoleregelen), 10.13 og 10.12 (values() i NPR)
-// Laget:      2026-12-01, ikke kjørt
+// Laget:      2026-12-01, kjørt 2026-12-01 (alle punkter, resultatene i TESTLOGG 5.9, 10.12 og 10.13)
 // Versjoner:  no.ssb.fdb:60, no.fhi.npr:1. Spør om analysemiljøet har de samme.
 // Variabler:  neet.txt (se snutten), og
 //             https://microdata.no/discovery/variable/no.fhi.npr/1/SOM_EP_HOVEDTILSTAND1

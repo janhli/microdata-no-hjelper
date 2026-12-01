@@ -228,24 +228,28 @@ versjon 60):
 | 15–19 / 20–24 / 25–29 år | 5,24 / 10,79 / 13,27 % | 5,2 / 10,8 / 13,3 % |
 | Menn / kvinner | 9,97 / 9,75 % | 10,0 / 9,7 % |
 | Innvandrere / resten | 22,72 / 7,30 % | 22,7 / 7,3 % |
-| Grunnskole / vgs / UH / uoppgitt | 14,0 / 6,8 / 5,6 / 16,1 % | 12,9 / 7,5 / 6,9 / 54,4 % |
+| Grunnskole / vgs / UH / uoppgitt (med regelen for 15–16 år) | 11,9 / 6,8 / 5,6 / 40,9 % | 12,9 / 7,5 / 6,9 / 54,4 % |
 
 - Alle 15 fylker innen 0,1 prosentpoeng (Oslo 9,93 mot 9,9, Østfold 11,70 mot 11,7, Finnmark 10,42 mot 10,4).
 - Hovedstatus mot NEET: bare sysselsatte, ordinær utdanning og tiltak (inkl. tiltakspenger, introduksjonsprogram
   og nedsatt arbeidsevne på tiltak) er utenfor NEET. Dagpenger (1 043) og sykepenger (1 078) er NEET.
 - Ukjent status er 53 % av NEET. Blant innvandrerne er 16,3 % NEET med ukjent status, mot 3,0 % for resten.
-- Utdanningsnivået fra `NUDB_BU` 2024-08-01 treffer ikke 12423. Antall personer per nivå:
+- Kjørt på nytt 2026-12-01 med kategorien ukjent: samme tall (102 977 NEET). Ukjent alder og fylke fikk ingen
+  rad, ukjent innvandringskategori 28 personer.
+- Utdanningsnivået fra `NUDB_BU` 2024-08-01 treffer ikke 12423. Antall personer per nivå, uten og med regelen om
+  at 15–16-åringer uten registrert utdanning har grunnskolenivå (regelen er i snutten fra 2026-12-01):
 
-  | | Snutten | SSB 12423 | Forskjell |
-  |---|---|---|---|
-  | Grunnskolenivå | 351 190 | 425 984 | −74 794 |
-  | Videregående nivå | 324 039 | 333 069 | −9 030 |
-  | Universitet og høgskole | 263 955 | 277 630 | −13 675 |
-  | Uoppgitt eller ingen | 104 911 | 7 417 | +97 494 |
+  | | Uten regelen (2026-11-23) | Med regelen (2026-12-01) | SSB 12423 | Forskjell med regelen |
+  |---|---|---|---|---|
+  | Grunnskolenivå | 351 190 | 414 864 | 425 984 | −11 120 |
+  | Videregående nivå | 324 039 | 324 041 | 333 069 | −9 028 |
+  | Universitet og høgskole | 263 955 | 263 955 | 277 630 | −13 675 |
+  | Uoppgitt eller ingen | 104 911 | 41 238 | 7 417 | +33 821 |
 
-  Snutten viser registrert utdanning per 1. august. SSB bruker 1. oktober, imputerer utdanningsnivå for innvandrere
-  med uoppgitt nivå og koder de fleste 15-åringene og en del 16-åringer som å ha fullført grunnskolen. Den samlede
-  forskjellen i tabellen viser ikke hvor mye hver metodeforskjell bidrar. [SSBs metodebeskrivelse](https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/tilknytning-til-arbeid-utdanning-og-velferdsordninger/#om-statistikken)
+  Med regelen er 37 783 av dem med uoppgitt nivå innvandrere (92 %), og overskuddet i uoppgitt (33 821) er det
+  samme som underskuddet på de tre nivåene. Det som gjenstår, er derfor i hovedsak at SSB imputerer utdanningsnivå
+  for innvandrere med uoppgitt nivå, og at SSB bruker 1. oktober. SSB koder de fleste 15-åringene og en del
+  16-åringer som å ha fullført grunnskolen, snutten alle uten registrert utdanning. [SSBs metodebeskrivelse](https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/tilknytning-til-arbeid-utdanning-og-velferdsordninger/#om-statistikken)
 
 ### overlevelse.txt
 
