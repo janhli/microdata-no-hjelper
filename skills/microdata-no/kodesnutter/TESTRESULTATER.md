@@ -36,7 +36,7 @@ innen støyen (f.eks. innvandrere 964 836 mot 964 834, husholdninger koblet til 
 | [paneldata.txt](paneldata.txt) | v60, 2026-11 | fe mot re mot pooled | Fixed effects mye mindre enn pooled, som ventet. Hausman velger fe |
 | [samlivsstatus.txt](samlivsstatus.txt) | v60, 2026-11 | – | Kjørt uten feil |
 | [sektor_lonnstakere.txt](../../../arkiv/kodesnutter/sektor_lonnstakere.txt) (arkivert) | v59, 2026-11 | SSB 13926 | Stemmer for totalen. Offentlig foretak ca. 2 % lavere, med kjent årsak |
-| [utdanningsniva.txt](utdanningsniva.txt) | v60, 2026-11 | – | Kjørt uten feil |
+| [utdanningsniva.txt](utdanningsniva.txt) | v60, 2026-11 | – | Kjørt uten feil. Kodene er endret 2026-12 (uoppgitt fra '1' til '9'), ikke kjørt etter endringen |
 | [verdi_ved_hendelse.txt](verdi_ved_hendelse.txt) | v60, 2026-11 | – | Kjørt uten feil |
 
 «–» betyr at snutten er kjørt uten feil og at resultatet ser rimelig ut, men at det ikke er sammenlignet med

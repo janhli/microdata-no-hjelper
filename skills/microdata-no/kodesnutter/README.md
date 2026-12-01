@@ -25,7 +25,7 @@ Hva testene viste, og hvilke tall snuttene er kontrollert mot, står i [TESTRESU
 | [alder.txt](alder.txt) | Alder som i Statistikkbanken, og aldersgrupper | testet |
 | [innvandringskategori.txt](innvandringskategori.txt) | Innvandrer / norskfødt med innvandrerforeldre / øvrige | testet |
 | [landbakgrunn_region.txt](landbakgrunn_region.txt) | Landbakgrunn gruppert i verdensregioner | testet |
-| [utdanningsniva.txt](utdanningsniva.txt) | Høyeste fullførte utdanning, seks nivåer (NUS) | testet |
+| [utdanningsniva.txt](utdanningsniva.txt) | Høyeste fullførte utdanning, seks nivåer (NUS) | utkast (testet, men nye koder 2026-12) |
 | [arbeidsstyrkestatus.txt](arbeidsstyrkestatus.txt) | Prioritert arbeidsstyrkestatus i åtte grupper | testet |
 | [neet.txt](neet.txt) | NEET (15–29 år utenfor arbeid, utdanning og tiltak) etter hovedstatus, alder, kjønn, fylke og innvandringskategori, kontrollert mot SSB 13556 og 12423. Tilleggsanalyse etter registrert utdanning gir en annen fordeling enn SSB 12423. | testet |
 | [samlivsstatus.txt](samlivsstatus.txt) | Gift / samboer / enslig / bor hos foreldre | testet |

@@ -7,7 +7,9 @@
 //            https://microdata.no/discovery/variable/no.ssb.fdb/60/NUDB_BU
 //            BEFOLKNING_KOMMNR_FORMELL, BEFOLKNING_FOEDSELS_AAR_MND, BEFOLKNING_KJOENN, BEFOLKNING_INVKAT
 // Lager:     syss     – 1 = sysselsatt i 4. kvartal 2024, 0 = ikke (utfallet)
-//            utdniv   – 1 grunnskole (referanse), 2 vgs, 3 fagskole, 4 UH kort, 5 UH lang, 9 uoppgitt
+//            utdniv   – 1 grunnskole (referanse), 2 vgs, 3 fagskole, 4 UH kort, 5 UH lang, 9 uoppgitt.
+//                       Samme nummer som i utdanningsniva.txt, men her et tall, og NUS-nivå 0 (ingen
+//                       utdanning) er regnet som grunnskole, ikke som uoppgitt
 //            innv     – 1 øvrige (referanse), 2 innvandrer, 3 norskfødt med innvandrerforeldre
 //            kommnum  – kommunenummeret som tall, til cluster()
 //            alder2   – alder i andre, så sysselsettingen kan stige og falle med alder
