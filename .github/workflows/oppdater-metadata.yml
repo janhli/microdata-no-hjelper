@@ -5,7 +5,8 @@ name: Oppdater metadata og manual
 # Hentescriptene kontrollerer uttrekket og avslutter med feilkode (uten å endre filer) ved nedlastingsfeil,
 # manglende variabler eller sider, eller sider som er blitt tomme. Da feiler jobben, og ingen pull request åpnes.
 # Datalagerversjonen leses fra microdata.no. Er den ny, hentes alle variabler på nytt. Testene i tests/ kjøres
-# mot de nye filene før pull requesten åpnes.
+# mot de nye filene. Feiler de, åpnes pull requesten likevel, med testutskriften som kommentar, og jobben feiler.
+# Da ser vedlikeholderen både diffen og hva som brøt (f.eks. en slettet variabel som en snutt bruker).
 # Krever: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
 
 on:
@@ -36,9 +37,13 @@ jobs:
         working-directory: skills/microdata-no
         run: python verktoy/hent_grunnkrets.py
       - name: Kjør testene mot de nye filene
+        id: tester
+        continue-on-error: true  # pull requesten skal åpnes også når testene feiler, se under
         env:
           UTEN_ALDERSSJEKK: "1"  # kjøres til slutt, så gamle filer ikke stopper pull requesten
-        run: python -m unittest discover -s tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tee "$RUNNER_TEMP/tester.log"
       - name: Sett dato hvis noe er endret
         id: sjekk
         run: |
@@ -51,6 +56,7 @@ jobs:
             echo "Ingen endringer."
           fi
       - name: Åpne pull request
+        id: pr
         if: steps.sjekk.outputs.dato != ''
         uses: peter-evans/create-pull-request@v6
         with:
@@ -66,7 +72,28 @@ jobs:
             - [ ] Nye eller endrede variabler ser rimelige ut (diff i `variabler.csv`)
             - [ ] Ny versjon i `datalager.json`? Vurder om SKILL.md eller snuttene trenger oppdatering
             - [ ] Ingen sider i manualen er blitt tomme (tegn på at nettsiden er endret og hentescriptet må fikses)
+
+            Testene mot de nye filene: **${{ steps.tester.outcome }}**. Ved feil står utskriften i en kommentar under.
           labels: metadata
+      - name: Meld feilende tester
+        if: steps.tester.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+        run: |
+          if [ -n "$PR" ]; then
+            {
+              echo "Testene feilet mot de nye metadataene. Rett feilen (eller snutten/fallgruven som bygger på det som er endret) før fletting."
+              echo
+              echo '```'
+              tail -n 80 "$RUNNER_TEMP/tester.log"
+              echo '```'
+            } > "$RUNNER_TEMP/kommentar.md"
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/kommentar.md"
+          fi
+          echo "::error::Testene feilet mot de nye metadataene. Se loggen for steget «Kjør testene mot de nye filene»."
+          exit 1
       - name: Sjekk at kommuneendringer, regioner og ELVIS er hentet siste år
+        if: ${{ !cancelled() }}
         # Hentes for hånd. Feiler steget, står kommandoen som oppdaterer i feilmeldingen.
         run: python -m unittest discover -s tests -p test_metadata_alder.py -v
