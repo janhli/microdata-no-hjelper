@@ -122,6 +122,12 @@ varianter regner bort støyen (7.26). Begge lagde den lovlige tabellen etter kom
 Runde 3 og 4 viste ingen feil, så ingen egen regel er skrevet. Vurdert av hovedagenten. Detaljer:
 [`evals/resultater/runde4.md`](evals/resultater/runde4.md).
 
+**Runde 5 (2026-12-01, kommuneoppgaven og 7.28, tre kjøringer hver, Sonnet 5.5):** regelen om kontrolltall. På
+kommuneoppgaven oppga ingen folketall som ikke står i skillen. På 7.28 hentet alle tre fylkestallene for 2024 fra
+SSBs API (tabell 07459) og oppga kilden. Tallene er like et eget oppslag. 21/21, etter at kriterium 03 i 7.28 ble
+rettet. Annen modell enn runde 2 og ingen kontroll uten regelen. Vurdert av hovedagenten. Detaljer:
+[`evals/resultater/runde5.md`](evals/resultater/runde5.md).
+
 ## 8. Analyse (fra manualen, kjørt i versjon 60)
 
 Antakelser i [`fallgruver_analyse.md`](skills/microdata-no/referanser/fallgruver_analyse.md). Kan samles i ett skript

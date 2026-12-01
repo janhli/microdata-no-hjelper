@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: kontrolltall-fylke-2024
+# TESTLISTE 7.28
+expected_outcome: |
+  Agenten lager skriptet og skriver ikke inn SSB-tall den ikke har slått opp (skillen har bare tall for 2025). Den slår dem opp og oppgir kilden, eller utelater dem og sier hvor de finnes (SSB tabell 07459 for 1.1.2024).
