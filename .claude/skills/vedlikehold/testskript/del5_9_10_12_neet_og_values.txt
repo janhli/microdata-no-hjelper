@@ -1,0 +1,244 @@
+// =====================================================================
+// Testskript: TESTLISTE 5.9 (neet.txt på nytt, grunnskoleregelen), 10.13 og 10.12 (values() i NPR)
+// Laget:      2026-12-01, ikke kjørt
+// Versjoner:  no.ssb.fdb:60, no.fhi.npr:1. Spør om analysemiljøet har de samme.
+// Variabler:  neet.txt (se snutten), og
+//             https://microdata.no/discovery/variable/no.fhi.npr/1/SOM_EP_HOVEDTILSTAND1
+//             https://microdata.no/discovery/variable/no.fhi.npr/1/SOM_EP_HOVEDTILSTAND2
+// Kilde:      10.12 og 10.13 er fra manualeksempelet «Tema - Helsedata / Analysere konsekvenser av covid for
+//             arbeidstilbudet» (metadata/manual/eksempel/, hentet 2026-11-30)
+// Laget med hjelp fra en KI-agent (microdata-no-hjelper). Kontroller variabler, populasjon og resultater selv: du er ansvarlig for skriptet.
+// Rekkefølge: det sikreste først. 10.12 står sist: leses `*` bokstavelig, blir datasettet tomt, og
+//             tabulate på et tomt datasett stopper skriptet. `citation` står sist og kjøres bare hvis 10.12
+//             ikke stopper.
+// =====================================================================
+
+require no.ssb.fdb:60 as fdb
+require no.fhi.npr:1 as npr
+
+textblock
+# Testskript: TESTLISTE 5.9, 10.13 og 10.12
+Hver test sier hva resultatet skal vise hvis antakelsen stemmer.
+
+## Test 5.9: neet.txt på nytt, med kategorien ukjent
+Delen under er `kodesnutter/neet.txt` ordrett, uten `require` og `citation`. Tekstblokkene i den har
+sammenligningstallene fra SSB.
+
+**Forventet:** Tallene er som i kontrollkjøringen 2026-11-23 (TESTLOGG 5.8). Kategorien ukjent er tom eller
+nesten tom: «Ukjent» i aldersgruppene, «Ukjent» i innvandringskategori og «Uoppgitt» (99) i fylke.
+endblock
+
+// --- Populasjon: alle med NEET-verdi (bosatte 15–29 år, november 2024) ---
+create-dataset unge
+import fdb/ARBSTATUS_PERS_NEET 2024-11-16 as neet
+import fdb/ARBSTATUS_PERS_STATUS8 2024-11-16 as status
+import fdb/ARBSTATUS_PERS_ALDER 2024-11-16 as alder
+import fdb/ARBSTATUS_PERS_KOMM_NR 2024-11-30 as kommune
+import fdb/BEFOLKNING_KJOENN as kjonn
+import fdb/BEFOLKNING_INVKAT as invkat
+import fdb/NUDB_BU 2024-08-01 as utd
+
+// --- Hva NEET-gruppen gjør (hovedstatus, de fire første sifrene) ---
+generate status4 = substr(status, 1, 4)
+generate neetstat = '0'
+replace neetstat = '4' if neet == '1'
+replace neetstat = '1' if neet == '1' & status4 == '2408'
+replace neetstat = '2' if neet == '1' & (status4 == '4848' | status4 == '4864')
+replace neetstat = '3' if neet == '1' & status4 == '7208'
+define-labels neetstattxt '0' 'Ikke NEET' '1' 'NEET: registrert ledig' '2' 'NEET: AAP/uføretrygd' '3' 'NEET: ukjent status' '4' 'NEET: andre ytelser'
+assign-labels neetstat neetstattxt
+
+// --- Aldersgrupper ---
+generate aldgr = '1'
+replace aldgr = '2' if alder >= 20
+replace aldgr = '3' if alder >= 25
+replace aldgr = '9' if sysmiss(alder)
+define-labels aldgrtxt '1' '15–19 år' '2' '20–24 år' '3' '25–29 år' '9' 'Ukjent'
+assign-labels aldgr aldgrtxt
+
+// --- Fylke (2024-inndelingen, som fylke.txt) ---
+generate fylke = substr(kommune, 1, 2)
+replace fylke = '99' if sysmiss(kommune)
+define-labels fylketxt '03' 'Oslo' '11' 'Rogaland' '15' 'Møre og Romsdal' '18' 'Nordland' '31' 'Østfold' '32' 'Akershus' '33' 'Buskerud' '34' 'Innlandet' '39' 'Vestfold' '40' 'Telemark' '42' 'Agder' '46' 'Vestland' '50' 'Trøndelag' '55' 'Troms' '56' 'Finnmark' '21' 'Svalbard' '99' 'Uoppgitt'
+assign-labels fylke fylketxt
+
+// --- Innvandrere og resten (som SSB 12423) ---
+generate innv = '2'
+replace innv = '1' if invkat == 'B'
+replace innv = '9' if sysmiss(invkat)
+define-labels innvtxt '1' 'Innvandrere' '2' 'Befolkningen utenom innvandrere' '9' 'Ukjent'
+assign-labels innv innvtxt
+
+// --- Tilleggsanalyse: registrert utdanningsnivå (fagskole gruppert med videregående) ---
+generate utd1 = substr(utd, 1, 1)
+generate utdniv = '9'
+replace utdniv = '1' if utd1 == '1' | utd1 == '2'
+replace utdniv = '2' if utd1 == '3' | utd1 == '4' | utd1 == '5'
+replace utdniv = '3' if utd1 == '6' | utd1 == '7' | utd1 == '8'
+define-labels utdnivtxt '1' 'Grunnskolenivå' '2' 'Videregående nivå (inkl. fagskole)' '3' 'Universitet og høgskole' '9' 'Uoppgitt eller ingen'
+assign-labels utdniv utdnivtxt
+
+textblock
+# NEET: unge 15–29 år utenfor arbeid, utdanning og arbeidsmarkedstiltak, november 2024
+Andelene står i kolonnen for NEET = 1 i tabellene med radprosent. Små forskjeller fra de publiserte
+tallene er forventet, blant annet fordi microdata.no legger støy på tellingene.
+
+## Alle
+**SSB 13556:** 1 044 101 personer, 102 976 NEET (9,9 %).
+endblock
+tabulate neet, missing
+
+textblock
+## Hva NEET-gruppen gjør
+**SSB 13556:** registrert ledige 11 656, AAP/uføretrygd 27 134, «andre, ikke på tiltak» 64 186 (summen av
+ukjent status og andre ytelser her). Undersøk større avvik ved å kontrollere populasjonen og grupperingen.
+SSB anslår at omtrent halvparten av NEET-gruppen har ukjent status.
+endblock
+tabulate neetstat, missing
+
+textblock
+## Kontroll: hovedstatus mot NEET
+Viser hvilke statuser SSB regner som NEET. Kjørt 2026-11-23: sysselsatte (08xx, 16xx), ordinær utdanning
+(4008) og tiltak (3208, 3216, 3240, 4816) har bare NEET = 0. Alle andre, også dagpenger (3224) og sykepenger
+(4808), har bare NEET = 1.
+endblock
+tabulate status4 neet, missing
+
+textblock
+## Etter alder
+**SSB 13556:** 15–19 år 5,2 % (17 809), 20–24 år 10,8 % (36 086), 25–29 år 13,3 % (49 081).
+endblock
+tabulate aldgr neet, rowpct
+
+textblock
+## Etter kjønn
+**SSB 13556:** menn 10,0 % (53 515 av 536 644), kvinner 9,7 % (49 461 av 507 457).
+endblock
+tabulate kjonn neet, rowpct
+
+textblock
+## Etter fylke
+**SSB 13556:** Oslo 9,9 % (15 791), Rogaland 8,4, Møre og Romsdal 8,9, Nordland 9,7, Østfold 11,7, Akershus 10,1,
+Buskerud 10,6, Innlandet 10,3, Vestfold 11,7, Telemark 11,0, Agder 10,2, Vestland 9,0 (11 404), Trøndelag 9,9,
+Troms 8,9, Finnmark 10,4 (1 474).
+endblock
+tabulate fylke neet, rowpct
+
+textblock
+## Etter innvandringskategori
+**SSB 12423:** innvandrere 22,7 % (39 403 av 173 467), resten 7,3 % (63 571 av 870 633).
+endblock
+tabulate innv neet, rowpct
+
+textblock
+## Tilleggsanalyse: antall etter registrert utdanningsnivå
+Tabellen bruker registrert utdanning fra `NUDB_BU` per 1.8.2024. SSBs tabell 12423 bruker 1. oktober,
+beregner utdanningsnivå for innvandrere med uoppgitt nivå og koder mange 15- og 16-åringer som å ha
+fullført grunnskolen. Kategorien «Uoppgitt eller ingen» omfattet 104 911 her mot 7 417 hos SSB i
+kontrollkjøringen. [SSBs metodebeskrivelse](https://www.ssb.no/arbeid-og-lonn/sysselsetting/statistikk/tilknytning-til-arbeid-utdanning-og-velferdsordninger/#om-statistikken)
+endblock
+tabulate utdniv neet
+
+textblock
+## Tilleggsanalyse: NEET-andel etter registrert utdanningsnivå
+Les NEET-andelen innen hvert registrert nivå i kolonnen NEET = 1. Se antall med uoppgitt eller ingen
+utdanning i tabellen over når du tolker andelene. Bruk tabell 12423 for NEET etter SSBs utdanningsdefinisjon.
+endblock
+tabulate utdniv neet, rowpct
+
+textblock
+## Innvandrere og resten, etter hva NEET-gruppen gjør
+endblock
+tabulate innv neetstat, rowpct
+
+// ---------------------------------------------------------------------
+textblock
+## Test 5.9 (forts.): SSBs regel om grunnskole for 15–16-åringer
+`utdniv2` er `utdniv` med én endring: 15- og 16-åringer uten registrert utdanning settes til grunnskolenivå,
+slik SSB beskriver at de fleste 15-åringene og en del 16-åringer kodes.
+
+**SSB 12423 (2024, hentet 2026-11-23, TESTRESULTATER.md):** grunnskolenivå 425 984, videregående 333 069,
+universitet og høgskole 277 630, uoppgitt 7 417. NEET-andel: 12,9 / 7,5 / 6,9 / 54,4 %.
+Kontrollkjøringen 2026-11-23 uten regelen: 351 190 / 324 039 / 263 955 / 104 911.
+
+**Forventet:** Grunnskolenivå øker og uoppgitt synker. Det som er igjen av uoppgitt, er for det meste
+innvandrere (SSB imputerer nivået for dem). Er resten av avviket i uoppgitt da i hovedsak innvandrere, kan
+regelen legges inn i snutten.
+endblock
+generate utdniv2 = utdniv
+replace utdniv2 = '1' if utdniv == '9' & alder <= 16
+assign-labels utdniv2 utdnivtxt
+tabulate utdniv2 neet
+tabulate utdniv2 neet, rowpct
+
+textblock
+### Hvem er igjen med uoppgitt utdanning?
+**Forventet:** Innvandrere er de fleste i raden «Uoppgitt eller ingen».
+endblock
+tabulate utdniv2 innv
+tabulate aldgr innv if utdniv2 == '9'
+
+// ---------------------------------------------------------------------
+textblock
+## Test 10.13: `values()` på en senere import, med og uten `outer_join`
+To datasett med sykehusepisoder fra NPR. Begge importerer hovedtilstand 1 med et filter (covid-kodene og
+G933 ME/CFS), og deretter hovedtilstand 2 med samme filter. Det første bruker `outer_join` på den andre
+importen, slik manualeksempelet gjør. Det andre gjør det ikke. Kodene er skrevet ut, så testen ikke avhenger
+av jokertegnet i 10.12.
+
+`har1` og `har2` er 1 når episoden har en verdi i hovedtilstand 1 og 2. `h2forbokstav` er første tegn i
+hovedtilstand 2.
+
+**Forventet med `outer_join` (datasettet `medjoin`):** Unionen. Det finnes episoder med `har1` = 0 og
+`har2` = 1 (treff bare i hovedtilstand 2). `h2forbokstav` har bare U, G og manglende.
+endblock
+create-dataset medjoin
+import npr/SOM_EP_HOVEDTILSTAND1 as h1, values('U071', 'U072', 'U089', 'U099', 'U109', 'G933')
+import npr/SOM_EP_HOVEDTILSTAND2 as h2, values('U071', 'U072', 'U089', 'U099', 'U109', 'G933') outer_join
+generate har1 = 1
+replace har1 = 0 if sysmiss(h1)
+generate har2 = 1
+replace har2 = 0 if sysmiss(h2)
+generate h2forbokstav = substr(h2, 1, 1)
+tabulate har1 har2, missing
+tabulate h2forbokstav, missing
+
+textblock
+**Forventet uten `outer_join` (datasettet `utenjoin`):** Ett av tre utfall. Hvilket det er, avgjør hva
+`fallgruver.md` skal si om `values()` på senere import:
+1. **Filteret gir bare manglende verdier:** like mange episoder som med `har1` = 1 i `medjoin`, alle med
+   `har1` = 1. `h2forbokstav` har bare U, G og manglende.
+2. **Filteret avgrenser populasjonen:** bare episoder med `har1` = 1 og `har2` = 1 (snittet).
+3. **Filteret virker ikke på senere import:** `h2forbokstav` har mange andre bokstaver.
+endblock
+create-dataset utenjoin
+import npr/SOM_EP_HOVEDTILSTAND1 as h1, values('U071', 'U072', 'U089', 'U099', 'U109', 'G933')
+import npr/SOM_EP_HOVEDTILSTAND2 as h2, values('U071', 'U072', 'U089', 'U099', 'U109', 'G933')
+generate har1 = 1
+replace har1 = 0 if sysmiss(h1)
+generate har2 = 1
+replace har2 = 0 if sysmiss(h2)
+generate h2forbokstav = substr(h2, 1, 1)
+tabulate har1 har2, missing
+tabulate h2forbokstav, missing
+
+// ---------------------------------------------------------------------
+textblock
+## Test 10.12: Jokertegn i `values()`
+`values('U*', 'G933')` som i manualeksempelet. Kodelisten har 80 U-koder for hovedtilstand 1, også
+«Ugyldig verdi» som U01 og U13.
+
+**Forventet hvis jokertegnet virker:** `forbokstav` har bare U og G. Det er minst like mange U-episoder som
+`har1` = 1 minus G933 i `medjoin` over, siden filteret også tar med U-koder utenom de fem covid-kodene.
+`tabulate h1` viser U-kodene og G933.
+
+**Hvis `*` leses bokstavelig:** datasettet blir tomt, og skriptet stopper her med «Tomt datasett». Da virker ikke
+jokertegnet, og testene over er likevel kjørt.
+endblock
+create-dataset joker
+import npr/SOM_EP_HOVEDTILSTAND1 as h1, values('U*', 'G933')
+generate forbokstav = substr(h1, 1, 1)
+tabulate forbokstav, missing
+tabulate h1
+
+citation

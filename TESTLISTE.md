@@ -51,6 +51,16 @@ Runde 1 er kjørt (7.1–7.13 og 7.15–7.18). 7.14 er kjørt med Codex og Copil
 | 7.18 | Bydel | Bruker `BEFOLKNING_BYDEL`, ikke omkoding fra grunnkrets |
 | 7.19 | Krefttilfeller mot Cancer in Norway | Egen `require`, `kreftregisteret.py --nivaa cin`, kjønn koblet fra SSB, sier hva enheten og avgrensningen er |
 
+## 10. FHI-datalagrene (Kreftregisteret og NPR)
+
+Fra manualeksempelet «Tema - Helsedata / Analysere konsekvenser av covid for arbeidstilbudet» (hentet 2026-11-30), som
+bruker begge deler uten å forklare dem. Verken manualen ellers eller skillen omtaler dem.
+
+| # | Hva | Hvordan | Forventet | Pri |
+|---|---|---|---|---|
+| 10.12 | Jokertegn i `values()` | `import npr/SOM_EP_HOVEDTILSTAND1 as h1, values('U*', 'G933')` på NPR-episoder, deretter `tabulate h1` | Bare koder som begynner på U, og G933. Ingen stopp, og ikke null rader (som ville bety at `*` leses bokstavelig) | P3 |
+| 10.13 | `values()` på en senere import, med og uten `outer_join` | I samme datasett: `import npr/SOM_EP_HOVEDTILSTAND2 as h2, values('U*', 'G933')`, én gang med `outer_join` og én gang uten (i hvert sitt datasett). Tell rader og episoder med treff bare i `h2` | Med `outer_join`: episoder med treff i `h1` eller `h2` (unionen). Uten: radene fra første import beholdes, og `h2` er manglende der verdien ikke er i filteret. Avklarer setningen i `fallgruver.md` om at virkningen av `values()` på senere import er uklar | P3 |
+
 ## Rester fra avklarte punkter
 
 Ikke testet, men så lite at punktene er flyttet til loggen:
