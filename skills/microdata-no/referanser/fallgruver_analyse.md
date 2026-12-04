@@ -29,6 +29,11 @@ Kartlagt fra manualen (`metadata/manual/konfidensialitet.md`, `kommandoer_og_fun
   lett å overse, og resultatet ser ut som en modell uten variabelen.
 - **Løsning:** Slå små kategorier sammen med nabokategorier, bruk grovere inndeling eller større
   populasjon. `tabulate` variabelen i analysepopulasjonen først: celler som vises som 0, er under 5.
+- **Beslektet: kategori uten noen med utfallet.** Har en kategori nok enheter til å bli med, men ingen med
+  utfall 1 i `logit`, får den oddsratio 0 med konfidensintervall til «Infinity». Modellen bruker da
+  35 iterasjoner. De andre koeffisientene ser normale ut, så feilen er lett å overse. Det skjedde med
+  `i.sivilstand` der «ukjent» nesten var tom (versjon 60, november 2026). Ta kategorien ut med `if`, eller
+  slå den sammen med en annen.
 
 ## Forklaringsvariabler som er (nesten) like utfallet, fjernes (tiltak 12 og 13)
 - En forklaringsvariabel som er perfekt eller nesten perfekt korrelert med utfallet, droppes. `correlate`
