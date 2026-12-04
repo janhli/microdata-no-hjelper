@@ -9,6 +9,21 @@ Microdata.no har sitt eget skriptspråk, som ligner Stata. Analysemiljøet kreve
 ikke kjøre skript selv. Du skriver skriptet, brukeren kjører det i microdata.no og limer inn
 feilmeldinger eller resultater, og du justerer.
 
+## Første gang: hent metadata fra microdata.no
+
+Manualen og variabelmetadataene fra microdata.no (`metadata/variabler.csv`, `metadata/kodelister.csv`,
+`metadata/variabler/`, `metadata/datalager.json`, `metadata/datalagre.json` og `metadata/manual/`) følger ikke med skillen.
+De tilhører SSB og Sikt og har ingen åpen lisens, så hver bruker henter dem selv fra de åpne sidene. Finnes ikke
+`metadata/variabler.csv`, kjør dette fra skill-mappen før du gjør noe annet (ca. 6 min, trenger nett):
+
+```
+python verktoy/hent_metadata.py
+```
+
+Si fra til brukeren at hentingen tar noen minutter. Uten nett: si at skillen mangler metadata, og be brukeren
+slå opp variabler og syntaks på https://microdata.no/ selv. Ikke gjett variabelnavn eller koder.
+Del ikke de hentede filene videre, og legg dem ikke inn i andre repoer.
+
 ## Lokale kilder (bruk dem før nettet)
 
 Alle stier er relative til denne skill-mappen. I `metadata/` søker du (grep, rg eller agentens søkeverktøy) i stedet for å
@@ -34,8 +49,8 @@ lese hele filene. `referanser/fallgruver.md` leser du i sin helhet før du lever
 | `referanser/vega.md` | Endre figurer fra microdata.no i Vega-editoren: brukeren limer inn Vega-Lite-spesifikasjonen (med tallene), du endrer etiketter, rekkefølge, farger, titler og tallformat. Les den når brukeren vil ha en penere eller tilpasset figur |
 | `kodesnutter/` | Frittstående og kommenterte snutter med teststatus: analysemal, fylke med navn, alder, innvandringskategori, landbakgrunn, utdanning, arbeidsstyrkestatus, NEET, samliv, husholdning, bolig, lavinntekt, verdi ved hendelse, mor–barn, forløp, overlevelsesanalyse, logistisk regresjon og paneldata. Oversikt i `kodesnutter/README.md`. **Ta utgangspunkt i disse før du skriver noe selv.** |
 
-Dato for siste nedlasting står i `metadata/HENTET`. Oppdater med `python verktoy/hent_variabler.py`
-(`--alle` henter alt på nytt, ca. 6 min) og `python verktoy/hent_manual.py`.
+Versjonen metadataene ble hentet fra står i `metadata/VERSJON`. Oppdater med `python verktoy/hent_metadata.py`
+(`--alle` henter alt på nytt, ca. 6 min). Den kjører `verktoy/hent_variabler.py` og `verktoy/hent_manual.py`.
 Begge skriptene kontrollerer uttrekket før de skriver, og avsluttes med feilkode uten å endre filer hvis noe
 mangler. `--tving` skriver likevel.
 Kommuneendringene oppdateres med `python verktoy/hent_kommuneendringer.py`. Grunnkretsene oppdateres med `python verktoy/hent_grunnkrets.py`.

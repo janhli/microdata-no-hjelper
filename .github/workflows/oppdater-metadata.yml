@@ -1,12 +1,12 @@
 name: Oppdater metadata og manual
 
-# Henter variabelkatalog og manual fra microdata.no hver uke og åpner en pull request hvis noe
-# er endret. Workflowen pusher aldri til main. En vedlikeholder ser over diffen og fletter pull requesten.
-# Hentescriptene kontrollerer uttrekket og avslutter med feilkode (uten å endre filer) ved nedlastingsfeil,
-# manglende variabler eller sider, eller sider som er blitt tomme. Da feiler jobben, og ingen pull request åpnes.
-# Datalagerversjonen leses fra microdata.no. Er den ny, hentes alle variabler på nytt. Testene i tests/ kjøres
-# mot de nye filene. Feiler de, åpnes pull requesten likevel, med testutskriften som kommentar, og jobben feiler.
-# Da ser vedlikeholderen både diffen og hva som brøt (f.eks. en slettet variabel som en snutt bruker).
+# Henter variabelkatalog og manual fra microdata.no hver uke og kjører testene mot dem.
+# Manualen og variabelmetadataene tilhører SSB og Sikt og har ingen åpen lisens, så de committes ikke (se
+# .gitignore). De legges bare i GitHub Actions-cachen, så testjobben (tester.yml) slipper å hente alt på nytt.
+# Er noe endret siden forrige uttrekk, åpnes et issue med en endringsoversikt (.github/scripts/endringer_metadata.py):
+# ny datalagerversjon, nye, fjernede og endrede variabler og endrede manualsider. Bare navn og lenker, ikke innhold.
+# Feiler testene mot de nye metadataene, feiler jobben (f.eks. en slettet variabel som en snutt bruker).
+# Grunnkretsene (SSB Klass 1) committes fortsatt, og endringer der gir en pull request som før.
 # Krever: Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
 
 on:
@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   oppdater:
@@ -27,73 +28,95 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Hent variabelkatalog
+      - name: Hent forrige uttrekk fra cachen
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.MICRODATA_FILER }}
+          key: microdata-metadata-${{ github.run_id }}
+          restore-keys: microdata-metadata-
+      - name: Ta vare på forrige uttrekk til sammenligningen
+        run: |
+          mkdir -p "$RUNNER_TEMP/forrige"
+          cd skills/microdata-no/metadata
+          for f in manual variabler.csv kodelister.csv VERSJON; do
+            [ -e "$f" ] && cp -r "$f" "$RUNNER_TEMP/forrige/"
+          done
+          ls "$RUNNER_TEMP/forrige"
+      - name: Hent variabelkatalog og manual fra microdata.no
         working-directory: skills/microdata-no
-        run: python verktoy/hent_variabler.py --alle
-      - name: Hent manual
-        working-directory: skills/microdata-no
-        run: python verktoy/hent_manual.py
+        run: python verktoy/hent_metadata.py --alle
       - name: Hent grunnkretsendringer og levekårssoner (SSB Klass 1)
         working-directory: skills/microdata-no
         run: python verktoy/hent_grunnkrets.py
+      - name: Lagre uttrekket i cachen
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.MICRODATA_FILER }}
+          key: microdata-metadata-${{ github.run_id }}
       - name: Kjør testene mot de nye filene
         id: tester
-        continue-on-error: true  # pull requesten skal åpnes også når testene feiler, se under
+        continue-on-error: true  # grunnkrets-PR-en og versjonsvarselet skal komme også når testene feiler
         env:
-          UTEN_ALDERSSJEKK: "1"  # kjøres til slutt, så gamle filer ikke stopper pull requesten
+          UTEN_ALDERSSJEKK: "1"  # kjøres til slutt, så gamle filer ikke stopper resten
         run: |
           set -o pipefail
           python -m unittest discover -s tests 2>&1 | tee "$RUNNER_TEMP/tester.log"
-      - name: Sett dato hvis noe er endret
-        id: sjekk
+      - name: Meld endringer i et issue
+        # Oversikten har bare navn og lenker (variabelnavn, manualsider), ikke innhold fra microdata.no.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$(git status --porcelain -- skills/microdata-no/metadata)" ]; then
-            date -u +%Y-%m-%d > skills/microdata-no/metadata/HENTET
-            echo "dato=$(cat skills/microdata-no/metadata/HENTET)" >> "$GITHUB_OUTPUT"
-            echo "versjon=$(python -c 'import json; print(json.load(open("skills/microdata-no/metadata/datalager.json", encoding="utf-8"))["versions"][0]["version"].split(".")[0])')" >> "$GITHUB_OUTPUT"
-            git status --short -- skills/microdata-no/metadata | head -50
-          else
-            echo "Ingen endringer."
+          python .github/scripts/endringer_metadata.py "$RUNNER_TEMP/forrige" skills/microdata-no/metadata > "$RUNNER_TEMP/endringer.md"
+          if [ ! -s "$RUNNER_TEMP/endringer.md" ]; then
+            echo "Ingen endringer i metadataene fra microdata.no (eller ingen forrige uttrekk i cachen)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
-      - name: Åpne pull request
-        id: pr
-        if: steps.sjekk.outputs.dato != ''
+          cat "$RUNNER_TEMP/endringer.md" >> "$GITHUB_STEP_SUMMARY"
+          FORRIGE=$(grep '^no.ssb.fdb;' "$RUNNER_TEMP/forrige/VERSJON" | cut -d';' -f2)
+          NY=$(grep '^no.ssb.fdb;' skills/microdata-no/metadata/VERSJON | cut -d';' -f2)
+          if [ "$NY" != "$FORRIGE" ]; then
+            TITTEL="Ny datalagerversjon: no.ssb.fdb $NY"
+          else
+            TITTEL="Endringer i metadata fra microdata.no ($(date -u +%Y-%m-%d))"
+          fi
+          {
+            echo "Den ukentlige hentingen fant endringer siden forrige uttrekk. Vurder om SKILL.md, snuttene eller"
+            echo "fallgruvene trenger oppdatering. Hent selv med \`python verktoy/hent_metadata.py --alle\` for å se detaljene."
+            echo
+            echo "Testene mot de nye metadataene: **${{ steps.tester.outcome }}**."
+            echo
+            cat "$RUNNER_TEMP/endringer.md"
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --label metadata --title "$TITTEL" --body-file "$RUNNER_TEMP/issue.md"
+      - name: Åpne pull request for grunnkretsene
+        if: ${{ !cancelled() }}
         uses: peter-evans/create-pull-request@v6
         with:
-          branch: automatisk/metadata
+          branch: automatisk/grunnkrets
           delete-branch: true
-          add-paths: skills/microdata-no/metadata
-          commit-message: "Oppdater metadata fra microdata.no (versjon ${{ steps.sjekk.outputs.versjon }}, ${{ steps.sjekk.outputs.dato }})"
-          title: "Oppdater metadata fra microdata.no (versjon ${{ steps.sjekk.outputs.versjon }}, ${{ steps.sjekk.outputs.dato }})"
+          add-paths: skills/microdata-no/metadata/grunnkrets
+          commit-message: "Oppdater grunnkretser fra SSB Klass"
+          title: "Oppdater grunnkretser fra SSB Klass"
           body: |
-            Automatisk ukentlig henting av variabelkatalog og manual.
-
-            Se over før fletting:
-            - [ ] Nye eller endrede variabler ser rimelige ut (diff i `variabler.csv`)
-            - [ ] Ny versjon i `datalager.json`? Vurder om SKILL.md eller snuttene trenger oppdatering
-            - [ ] Ingen sider i manualen er blitt tomme (tegn på at nettsiden er endret og hentescriptet må fikses)
-
-            Testene mot de nye filene: **${{ steps.tester.outcome }}**. Ved feil står utskriften i en kommentar under.
+            Automatisk ukentlig henting av grunnkretsendringer og levekårssoner (SSB Klass 1).
           labels: metadata
       - name: Meld feilende tester
         if: steps.tester.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR: ${{ steps.pr.outputs.pull-request-number }}
         run: |
-          if [ -n "$PR" ]; then
-            {
-              echo "Testene feilet mot de nye metadataene. Rett feilen (eller snutten/fallgruven som bygger på det som er endret) før fletting."
-              echo
-              echo '```'
-              tail -n 80 "$RUNNER_TEMP/tester.log"
-              echo '```'
-            } > "$RUNNER_TEMP/kommentar.md"
-            gh pr comment "$PR" --body-file "$RUNNER_TEMP/kommentar.md"
-          fi
-          echo "::error::Testene feilet mot de nye metadataene. Se loggen for steget «Kjør testene mot de nye filene»."
+          echo "::error::Testene feilet mot de nye metadataene fra microdata.no. Se loggen for steget «Kjør testene mot de nye filene»."
           exit 1
       - name: Sjekk at kommuneendringer, regioner og ELVIS er hentet siste år
         if: ${{ !cancelled() }}
         # Hentes for hånd. Feiler steget, står kommandoen som oppdaterer i feilmeldingen.
         run: python -m unittest discover -s tests -p test_metadata_alder.py -v
+
+env:
+  # Filene fra microdata.no (samme som i .gitignore). Ligger bare i cachen, aldri i repoet.
+  MICRODATA_FILER: |
+    skills/microdata-no/metadata/manual
+    skills/microdata-no/metadata/variabler
+    skills/microdata-no/metadata/variabler.csv
+    skills/microdata-no/metadata/kodelister.csv
+    skills/microdata-no/metadata/datalager.json
+    skills/microdata-no/metadata/datalagre.json
+    skills/microdata-no/metadata/VERSJON

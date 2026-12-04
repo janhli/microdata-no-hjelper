@@ -90,6 +90,8 @@ def hent_json(sti):
 def elvis_variabler():
     """{microdata-navn: ELVIS-id} for Kreftregisterets variabler, fra lenkene i variabler.csv."""
     ut = {}
+    if not Path(VARIABLER).exists():
+        sys.exit("Mangler metadata fra microdata.no. Hent dem først: python verktoy/hent_metadata.py")
     with open(VARIABLER, encoding="utf-8-sig") as f:
         for r in csv.DictReader(f, delimiter=";"):
             if r.get("datalager") != DATALAGER:
