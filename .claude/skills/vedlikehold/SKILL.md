@@ -24,9 +24,10 @@ Les så `TESTLISTE.md` (bare åpne punkter) og eventuelle issues som trenger inn
 
 Se etter:
 - **Issues:** `nyhet` (innlegg fra microdata.no som skal vurderes), `fallgruve` (innspill fra brukere), andre.
-- **PR-er:** Den ukentlige metadata-PR-en (`automatisk/metadata`). Se på diffen i `variabler.csv` og
-  manualsider med reelle endringer (`git diff -w --ignore-blank-lines`). GitHub viser ikke differ over
-  300 filer, så hent grenen lokalt.
+- **PR-er:** Den ukentlige grunnkrets-PR-en (`automatisk/grunnkrets`). Metadataene og manualen fra
+  microdata.no ligger ikke i repoet (ingen lisens), så endringer der vises ikke som PR. Den ukentlige jobben
+  åpner i stedet et issue (etikett `metadata`) med en endringsoversikt: ny datalagerversjon, nye, fjernede og
+  endrede variabler og endrede manualsider. Hent selv med `python verktoy/hent_metadata.py --alle` for detaljene.
 - **Workflows:** Mislykkede kjøringer av «Tester», «Oppdater metadata og manual» og «Nyheter».
   «action_required» på en bot-PR er ikke en feil (GitHub venter på godkjenning).
 - **Snutter:** Status testet med en eldre datalagerversjon enn den gjeldende. Det er ikke feil, men

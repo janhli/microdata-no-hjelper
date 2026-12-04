@@ -1,2 +1,13 @@
 __pycache__/
 *.pyc
+
+# Hentet fra microdata.no (SSB og Sikt) på brukerens egen maskin. Skal ikke committes: innholdet
+# tilhører SSB/Sikt og har ingen åpen lisens. Se README «Metadata fra microdata.no».
+skills/microdata-no/metadata/manual/
+skills/microdata-no/metadata/variabler/
+skills/microdata-no/metadata/variabler.csv
+skills/microdata-no/metadata/kodelister.csv
+skills/microdata-no/metadata/datalager.json
+skills/microdata-no/metadata/datalagre.json
+skills/microdata-no/metadata/VERSJON
+skills/microdata-no/metadata/HENTET

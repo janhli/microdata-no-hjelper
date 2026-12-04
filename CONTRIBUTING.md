@@ -48,8 +48,14 @@ Tallene hører hjemme i TESTLOGG og TESTRESULTATER. Fallgruvene beskriver regele
 
 ## Metadata og manual
 
-`skills/microdata-no/metadata/` oppdateres hver uke av en GitHub Action, som åpner en pull request
-når noe er endret. Ikke rediger filene der for hånd. Feil i hentescriptene rettes i `skills/microdata-no/verktoy/`.
+Manualen og variabelmetadataene fra microdata.no ligger ikke i repoet. De tilhører SSB og Sikt og har ingen
+åpen lisens, så hver bruker henter dem selv med `python verktoy/hent_metadata.py` (fra `skills/microdata-no`).
+Git ignorerer dem. **Ikke commit dem, og ikke lim inn lange utdrag fra manualen i fallgruver eller snutter.**
+Skriv regelen med egne ord og vis til siden på microdata.no.
+
+Klass- og FHI-dataene i `skills/microdata-no/metadata/` committes. Grunnkretsene oppdateres hver uke av en
+GitHub Action, som åpner en pull request når noe er endret. Ikke rediger filene der for hånd. Feil i
+hentescriptene rettes i `skills/microdata-no/verktoy/`.
 
 ## Tester
 
@@ -71,7 +77,7 @@ resultat slik manualen beskriver `recode`. Om microdata.no oppfører seg slik, s
    - Block force pushes
 2. **Settings → Actions → General → Workflow permissions:** velg «Read and write permissions» og kryss
    av for «Allow GitHub Actions to create and approve pull requests». Da kan den ukentlige
-   metadataoppdateringen åpne pull requests.
+   metadataoppdateringen åpne pull requests (grunnkrets) og issues (endringsoversikt for metadataene fra microdata.no).
 3. **Issues → Labels:** opprett etikettene `fallgruve` og `metadata`.
 4. Ny vedlikeholder: gi personen rollen *Write* under Settings → Collaborators, og legg brukernavnet
    til i `CODEOWNERS`.

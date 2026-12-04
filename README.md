@@ -7,8 +7,8 @@ referansefiler), og verktøyene er Python-skript uten avhengigheter.
 
 Den inneholder:
 
-- **Lokal variabelkatalog og kodelister** (alle variabler i `no.ssb.fdb`), oppdatert automatisk hver uke
-- **Hele brukermanualen** som Markdown, så assistenten kan slå opp eksakt syntaks
+- **Verktøy som henter variabelkatalog, kodelister og brukermanual** fra microdata.no til din egen maskin,
+  så assistenten kan søke lokalt og slå opp eksakt syntaks (se [Metadata fra microdata.no](#metadata-fra-microdatano))
 - **Fallgruver**: en felles samling feil og overraskelser fra faktiske kjøringer. [Bidra gjerne!](CONTRIBUTING.md)
 - **Kodesnutter**: frittstående, kommenterte biter med teststatus (alder, innvandringskategori, utdanning, lavinntekt, mor–barn-kobling osv.)
 
@@ -26,8 +26,7 @@ riktig for ditt spørsmål. Skript agenten skriver, får en linje om dette øver
 ## Installasjon
 
 Skillen er mappen [`skills/microdata-no`](skills/microdata-no). Klon repoet ett sted og lenk mappen inn
-der agenten din leter etter skills. Med en lenke (ikke kopi) får du den ukentlige metadataoppdateringen
-med `git pull`.
+der agenten din leter etter skills. Med en lenke (ikke kopi) får du endringene med `git pull`.
 
 ```
 git clone https://github.com/janhli/microdata-no-hjelper.git
@@ -70,26 +69,44 @@ for microdata.no. Se [`AGENTS.md`](AGENTS.md) i dette repoet for et eksempel.
 Skillen bruker bare lesing av filer, søk og Python 3 (standardbiblioteket), så den virker i alle
 agenter som kan det.
 
+Første gang skillen brukes, henter agenten metadataene fra microdata.no (ca. 6 minutter, trenger nett).
+Du kan også gjøre det selv på forhånd:
+
+```
+cd microdata-no-hjelper/skills/microdata-no
+python verktoy/hent_metadata.py
+```
+
 ### Oppdatere skillen
 
-Skillen har ikke versjonsnummer. Hver endring på GitHub er en ny versjon, og metadataene oppdateres
-når microdata.no endrer seg. Ingen agent henter endringene av seg selv uten at du har slått det på:
+Skillen har ikke versjonsnummer. Hver endring på GitHub er en ny versjon. Ingen agent henter endringene
+av seg selv uten at du har slått det på:
 
 | Installert som | Slik oppdaterer du |
 |---|---|
 | Klonet repo med lenke (`~/.agents/skills`, `~/.claude/skills`) | `git pull` i repoet. Gjelder fra neste økt |
-| Plugin i Claude Code | `claude plugin update microdata-no@microdata-no-hjelper`, eller slå på automatisk oppdatering under `/plugin` → Marketplaces |
+| Plugin i Claude Code | `claude plugin update microdata-no@microdata-no-hjelper`, eller slå på automatisk oppdatering under `/plugin` → Marketplaces. En oppdatering kan fjerne de hentede metadataene, og da henter agenten dem på nytt |
 | Kopi av mappen, eller zip på claude.ai | Last ned på nytt og bytt ut mappen (eller last opp zip-filen på nytt) |
 
-## Oppdatere metadata selv
+## Metadata fra microdata.no
 
-Bare standardbiblioteket i Python er nødvendig:
+Brukermanualen og variabelmetadataene på microdata.no er åndsverk som tilhører SSB og Sikt, og de har
+foreløpig ingen åpen lisens. De er også autoritative kilder. Derfor ligger de ikke i dette repoet. Hver bruker
+henter dem selv fra de åpne sidene på microdata.no til `skills/microdata-no/metadata/` på egen maskin, der git
+ignorerer dem (se [`.gitignore`](.gitignore)). Ikke del de hentede filene videre, og ikke commit dem.
+
+Henting og oppdatering (bare standardbiblioteket i Python er nødvendig):
 
 ```
 cd skills/microdata-no
-python verktoy/hent_variabler.py          # nye variabler (--alle: alt på nytt, ca. 6 min)
-python verktoy/hent_manual.py
+python verktoy/hent_metadata.py           # det som mangler eller er endret (--alle: alt på nytt, ca. 6 min)
 ```
+
+`hent_metadata.py` kjører `hent_variabler.py` og `hent_manual.py`. Når microdata.no får ny datalagerversjon,
+henter du på nytt. Ved tvil om en variabel eller kommando er det microdata.no som gjelder.
+
+**claude.ai:** zip-filen kan ikke inneholde metadataene. Kjør `hent_metadata.py` lokalt før du pakker mappen,
+bare til eget bruk.
 
 ## Bidrag og vedlikehold
 
@@ -102,7 +119,7 @@ Vedlikeholdere står i [`.github/CODEOWNERS`](.github/CODEOWNERS).
 ## Kilder og kreditering
 
 - Variabelmetadata og manual: [microdata.no](https://microdata.no/) (SSB og Sikt). Innholdet tilhører
-  dem og er hentet fra de åpne sidene.
+  dem. Det ligger ikke i repoet, men hentes av hver bruker fra de åpne sidene (se over).
 - Kreftformer og verdier for `no.fhi.kreftregisteret`: Kreftregisterets metadatabase
   [ELVIS](https://metadata.kreftregisteret.no) (FHI), hentet med `verktoy/kreftregisteret.py hent`.
 - Kreftformene i Cancer in Norway (`metadata/fhi/kreftregisteret/cancer_in_norway.csv`): tabell 2.3 i
@@ -118,4 +135,5 @@ Dette er et uoffisielt fellesskapsprosjekt og ikke tilknyttet SSB eller Sikt.
 
 Koden og teksten som er skrevet for prosjektet (verktøy, kodesnutter, fallgruver, `SKILL.md`, tester), har
 [MIT-lisens](LICENSE). Lisensen gjelder ikke innholdet som er hentet fra andre kilder til
-`skills/microdata-no/metadata/` (se over). Det tilhører eierne.
+`skills/microdata-no/metadata/` (se over), eller metadataene og manualen fra microdata.no, som hver bruker henter
+selv. Det tilhører eierne.

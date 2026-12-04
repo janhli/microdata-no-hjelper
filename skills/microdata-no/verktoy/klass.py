@@ -65,6 +65,8 @@ def koder_ved(klassid, dato):
 
 def kodeliste(variabel):
     """Koder i variabelens gjeldende kodeliste, fra metadata/kodelister.csv."""
+    if not Path(KODELISTER).exists():
+        sys.exit("Mangler metadata fra microdata.no. Hent dem først: python verktoy/hent_metadata.py")
     with open(KODELISTER, encoding="utf-8-sig", newline="") as f:
         koder = [r[1] for r in csv.reader(f, delimiter=";") if r and r[0] == variabel]
     if not koder:
