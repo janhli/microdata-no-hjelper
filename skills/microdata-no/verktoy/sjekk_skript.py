@@ -66,19 +66,29 @@ NARING = re.compile(r"_NARING_SN|_NACE1?_SN")
 KLASSVARIABEL = re.compile(r"STYRK08|_NUS(?:2000)?(?:_|$)|^NUDB_BU$|LANDBAK|FODELAND")
 
 
+def krev_metadata():
+    """Metadata fra microdata.no følger ikke med skillen (ikke lisensiert), men hentes av brukeren selv."""
+    if not (METADATA / "variabler.csv").exists():
+        sys.exit("Mangler metadata fra microdata.no (de følger ikke med skillen). "
+                 "Hent dem først: python verktoy/hent_metadata.py (ca. 6 min, trenger nett).")
+
+
 @lru_cache(maxsize=None)
 def les_variabler():
+    krev_metadata()
     with open(METADATA / "variabler.csv", encoding="utf-8-sig", newline="") as f:
         return {r["navn"]: r for r in csv.DictReader(f, delimiter=";")}
 
 
 @lru_cache(maxsize=None)
 def les_datalagre():
+    krev_metadata()
     return set(json.loads((METADATA / "datalagre.json").read_text(encoding="utf-8")))
 
 
 @lru_cache(maxsize=None)
 def les_funksjoner():
+    krev_metadata()
     return frozenset(re.findall(r"^### (\w+)\s*$", FUNKSJONER_MD.read_text(encoding="utf-8"), re.MULTILINE))
 
 
@@ -128,6 +138,7 @@ def geografivariabler():
 @lru_cache(maxsize=None)
 def analysekommandoer():
     """Kommandoene under Analyse, Regresjon og Overlevelsesanalyse i manualen, pluss paneldata og coefplot."""
+    krev_metadata()
     ut = {"import-panel", "summarize-panel", "tabulate-panel", "coefplot"}
     for del_ in re.split(r"(?m)^(?=## )", KOMMANDOER_MD.read_text(encoding="utf-8")):
         if del_.split("\n", 1)[0] in ("## Analyse", "## Regresjon", "## Overlevelsesanalyse"):

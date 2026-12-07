@@ -154,7 +154,7 @@ på en populasjon over 100 000 (f.eks. bosatte 30–60 år). Skriptet for 8.1–
 
 ## 9. Eksport av figurer (Vega), issue #3
 
-Manualen nevner Vega-editoren bare i [`1.6 Eksport av resultater`](skills/microdata-no/metadata/manual/brukermanual/Om%20brukergrensesnittet/1.6%20Eksport%20av%20resultater.md), uten kodeeksempler. Ingen kjøring trengs utover én figur.
+Manualen nevner Vega-editoren bare i [`1.6 Eksport av resultater`](https://microdata.no/manual/brukermanual/Om%20brukergrensesnittet/1.6%20Eksport%20av%20resultater), uten kodeeksempler. Ingen kjøring trengs utover én figur.
 
 | # | Hva | Hvordan | Forventet | Pri |
 |---|---|---|---|---|

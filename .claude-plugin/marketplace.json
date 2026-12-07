@@ -7,13 +7,13 @@
     {
       "name": "microdata-no",
       "source": "./skills/microdata-no",
-      "description": "Hjelp til skript for microdata.no: lokal variabelkatalog, kodelister, manual og en felles samling fallgruver.",
+      "description": "Hjelp til skript for microdata (SSB og Sikt): henter variabelkatalog, kodelister og manual lokalt, med en felles samling fallgruver og kodesnutter. Uoffisielt.",
       "author": {
         "name": "Jan Hiroshi Lintvedt"
       },
       "license": "MIT",
       "keywords": [
-        "microdata.no",
+        "microdata",
         "ssb",
         "sikt",
         "registerdata",

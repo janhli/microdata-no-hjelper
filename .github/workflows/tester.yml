@@ -2,6 +2,8 @@ name: Tester
 
 # Kjører tests/ (unittest, ingen avhengigheter) ved push og pull request. Testene for klass.py bruker
 # SSB Klass og hoppes over hvis Klass ikke svarer.
+# Mange tester trenger metadataene fra microdata.no, som ikke ligger i repoet (se .gitignore). De hentes fra
+# GitHub Actions-cachen som den ukentlige jobben (oppdater-metadata.yml) fyller. Er cachen tom, hentes de her.
 
 on:
   push:
@@ -12,15 +14,36 @@ on:
 permissions:
   contents: read
 
+env:
+  MICRODATA_FILER: |
+    skills/microdata-no/metadata/manual
+    skills/microdata-no/metadata/variabler
+    skills/microdata-no/metadata/variabler.csv
+    skills/microdata-no/metadata/kodelister.csv
+    skills/microdata-no/metadata/datalager.json
+    skills/microdata-no/metadata/datalagre.json
+    skills/microdata-no/metadata/VERSJON
+
 jobs:
   tester:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45  # 15 når cachen finnes; uten må alt hentes fra microdata.no
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Hent metadata fra cachen
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.MICRODATA_FILER }}
+          key: microdata-metadata-ingen  # finnes ikke; restore-keys gir det nyeste uttrekket
+          restore-keys: microdata-metadata-
+      - name: Hent metadata fra microdata.no (cachen er tom)
+        if: steps.cache.outputs.cache-matched-key == ''
+        working-directory: skills/microdata-no
+        run: python verktoy/hent_metadata.py
       - name: Kjør testene
         env:
           UTEN_ALDERSSJEKK: "1"  # gamle metadata meldes av den ukentlige jobben, ikke ved hvert bidrag
