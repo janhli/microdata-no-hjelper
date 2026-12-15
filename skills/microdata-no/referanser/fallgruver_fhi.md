@@ -45,6 +45,13 @@ og ELVIS, og de viktigste er testet i microdata.no (TESTLOGG del 10, se siste pu
   *Cancer in Norway*, bruk rapportens diagnoseavgrensning med `kreftregisteret.py grupper --nivaa cin` (se over),
   ikke atferd 3. Den omfatter også utvalgte godartede svulster og in situ-tilfeller, og utelater
   basalcellekarsinomer. [FHIs definisjon](https://www.fhi.no/is/ncd/dodelighet-sykelighet/kreft/)
+- **Død og oppfølging finnes i Kreftregisteret, men bare som status og år.** `P_PERSONSTATUS` er `1` i live, `2` død,
+  `3` tapt for oppfølging (f.eks. utvandret) og `9` ukjent, per krefttilfelle. `P_STATUSAR` er året for død,
+  utvandring eller slutt på oppfølgingen, og er tekst (`destring` før regning). Status `2` er død av alle årsaker,
+  ikke nødvendigvis av kreften. `P_STATUSAR - S_DIAGNOSEAR` er oppfølgingstid i hele år for alle, ikke tid til død.
+  Trenger du dager eller sensur ved utvandring, bruk `S_DIAGNOSEDATO` og dødsdato og utvandring fra SSB (se
+  `kodesnutter/overlevelse.txt`). Status og år er brukt i manualeksemplene «Tema - Helsedata» fra desember 2026,
+  men ikke testet her.
 - **Beskrivelser og verdier står i ELVIS.** Lenken til detaljsiden står i kolonnen `ekstern_metadata` i `variabler.csv`.
   Verdiene er hentet til `metadata/fhi/kreftregisteret/verdier.csv` med `kreftregisteret.py hent`.
 - **Testet (versjon 60 / FHI 1, november 2026, TESTLOGG del 10):**

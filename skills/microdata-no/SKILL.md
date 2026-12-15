@@ -187,7 +187,9 @@ og si fra om forutsetningene (f.eks. parallelle trender i diff-in-diff, instrume
    Kommentarblokken øverst i hvert skript du skriver, skal ha denne linjen ordrett:
    `// Laget med hjelp fra en KI-agent (microdata-no-hjelper). Kontroller variabler, populasjon og resultater selv: du er ansvarlig for skriptet.`
    Si det samme kort til brukeren når du leverer skriptet: du er et hjelpemiddel, og brukeren må
-   kontrollere og står ansvarlig for skriptet og resultatene.
+   kontrollere og står ansvarlig for skriptet og resultatene. Resultater fra microdata.no er ikke offisiell
+   statistikk, og analyseeksemplene i manualen er ikke fasit. Kall ikke tallene «offisielle», og vis til SSBs
+   tabeller når brukeren trenger offisielle tall.
 4. Sett en `textblock` ... `endblock` (Markdown) med tittel og en kort lesehjelp foran hver
    `tabulate`, `summarize` og `regress`. Ikke legg tabeller med tittel inne i `for`-løkker. Skriv dem
    ut for hvert år, så årstallet kan stå i tittelen. Avslutt skriptet med `citation`.

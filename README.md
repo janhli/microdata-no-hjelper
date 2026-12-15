@@ -122,7 +122,9 @@ Vedlikeholdere står i [`.github/CODEOWNERS`](.github/CODEOWNERS).
 ## Kilder og kreditering
 
 - Variabelmetadata og manual: [microdata](https://microdata.no/) (SSB og Sikt). Innholdet tilhører
-  dem. Det ligger ikke i repoet, men hentes av hver bruker fra de åpne sidene (se over).
+  dem. Det ligger ikke i repoet, men hentes av hver bruker fra de åpne sidene (se over). Brukermanualen har
+  fra desember 2026 lisensen [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+  ([lisens](https://microdata.no/manual/lisens)). Variabelmetadataene har ingen oppgitt lisens.
 - Kreftformer og verdier for `no.fhi.kreftregisteret`: Kreftregisterets metadatabase
   [ELVIS](https://metadata.kreftregisteret.no) (FHI), hentet med `verktoy/kreftregisteret.py hent`.
 - Kreftformene i Cancer in Norway (`metadata/fhi/kreftregisteret/cancer_in_norway.csv`): tabell 2.3 i

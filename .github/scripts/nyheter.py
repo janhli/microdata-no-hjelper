@@ -66,7 +66,7 @@ Vurder (kryss av og lukk issuen):
 - [ ] Endring i `SKILL.md` (nye kommandoer, nye datakilder, versjonsråd)
 - [ ] Bør testes i microdata.no først (legg i `TESTLISTE.md`)
 - [ ] Ingen handling
-{"" if not versjon else chr(10) + "Versjonsinnlegg: endrede variabler kommer også med den ukentlige metadata-PR-en."}
+{"" if not versjon else chr(10) + "Versjonsinnlegg: endrede variabler står også i issuet «Ny datalagerversjon» fra den ukentlige metadatajobben."}
 """
 
 

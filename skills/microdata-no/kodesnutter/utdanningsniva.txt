@@ -1,9 +1,8 @@
 // =====================================================================
 // Høyeste fullførte utdanning (seks nivåer)
-// Status:    utkast. Testet (no.ssb.fdb:60, 2026-11), men kodene er endret 2026-12 (uoppgitt fra '1' til '9')
-//            og ikke kjørt etter endringen
+// Status:    testet (no.ssb.fdb:61, 2026-12)
 // Variabler: NUDB_BU (forløp, NUS2000; siste dato 2024-08-01)
-//            https://microdata.no/discovery/variable/no.ssb.fdb/60/NUDB_BU
+//            https://microdata.no/discovery/variable/no.ssb.fdb/61/NUDB_BU
 // Lager:     utdniv – '1' grunnskole, '2' videregående, '3' fagskole, '4' UH kort (til og med 4 år),
 //            '5' UH lang og forsker, '9' uoppgitt/ingen (NUS-nivå 0 og manglende). Samme nummer som i
 //            logistisk_regresjon.txt (der er utdniv et tall, og nivå 0 er regnet som grunnskole)
@@ -16,7 +15,7 @@
 //     enn i SSBs tabeller. neet.txt viser regelen for 15–16-åringer og hvor mye den utgjør.
 // =====================================================================
 
-require no.ssb.fdb:60 as fdb
+require no.ssb.fdb:61 as fdb
 
 create-dataset personer
 import fdb/BEFOLKNING_KOMMNR_FORMELL 2024-01-01 as kommune

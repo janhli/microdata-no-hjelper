@@ -13,8 +13,8 @@ Det som kan sjekkes uten microdata.no, er automatisert i [`tests/`](tests/) (`py
 
 | # | Hva | Hvordan | Forventet | Pri |
 |---|---|---|---|---|
-| 6.2 | Delvis feilet henting | Simulert i `tests/test_hent_variabler.py` og `tests/test_hent_manual.py`. Se første gang det skjer i workflowen | Jobben feiler, og ingen PR åpnes | P3 |
-| 6.6 | Testene feiler mot nye metadata | Se første gang det skjer i workflowen (endret 2026-12-01) | PR-en åpnes likevel, med «failure» i beskrivelsen og testutskriften som kommentar, og jobben feiler | P3 |
+| 6.2 | Delvis feilet henting | Simulert i `tests/test_hent_variabler.py` og `tests/test_hent_manual.py`. Se første gang det skjer i workflowen | Jobben feiler før cachen lagres, og ingen issue eller PR opprettes | P3 |
+| 6.6 | Testene feiler mot nye metadata | Se første gang det skjer i workflowen (endret 2026-12-04, metadata ikke lenger i repoet) | Issuet med endringsoversikten opprettes likevel, med «failure», og jobben feiler. Utskriften står i loggen | P3 |
 
 ## 7. Agentatferd (evaluering)
 

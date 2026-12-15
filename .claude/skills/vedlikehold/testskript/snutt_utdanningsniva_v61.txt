@@ -1,0 +1,60 @@
+// =====================================================================
+// Testskript: kodesnutter/utdanningsniva.txt etter at kodene ble endret (uoppgitt fra '1' til '9')
+// Laget:      2026-12-15, del 1 kjørt 2026-12-15 (resultatet i kodesnutter/TESTRESULTATER.md). Del 2 ikke kjørt
+// Versjon:    no.ssb.fdb:61. Spør om analysemiljøet har samme versjon.
+// Variabler:  https://microdata.no/discovery/variable/no.ssb.fdb/61/NUDB_BU
+//             https://microdata.no/discovery/variable/no.ssb.fdb/61/BEFOLKNING_KOMMNR_FORMELL
+//             https://microdata.no/discovery/variable/no.ssb.fdb/61/BEFOLKNING_FOEDSELS_AAR_MND
+// Laget med hjelp fra en KI-agent (microdata-no-hjelper). Kontroller variabler, populasjon og resultater selv: du er ansvarlig for skriptet.
+// =====================================================================
+
+require no.ssb.fdb:61 as fdb
+
+textblock
+# Test av utdanningsniva.txt (versjon 61)
+Del 1 er snutten ordrett, uten `require`. Del 2 deler opp etter alder for å se hvem som havner i «Uoppgitt / ingen».
+
+**Forventet:** Skriptet kjører uten feil, og alle seks kategoriene har innhold. Fordelingen er som i
+kjøringen med versjon 60 bortsett fra nummereringen (uoppgitt var '1', nå '9'). Under 16 år er nesten alle i '9'.
+endblock
+
+// --- Del 1: snutten ordrett ---
+create-dataset personer
+import fdb/BEFOLKNING_KOMMNR_FORMELL 2024-01-01 as kommune
+import fdb/NUDB_BU 2024-07-01 as utd
+
+generate utd1 = substr(utd, 1, 1)
+generate utdniv = '9'
+replace utdniv = '1' if utd1 == '1' | utd1 == '2'
+replace utdniv = '2' if utd1 == '3' | utd1 == '4'
+replace utdniv = '3' if utd1 == '5'
+replace utdniv = '4' if utd1 == '6'
+replace utdniv = '5' if utd1 == '7' | utd1 == '8'
+define-labels utdnivtxt '1' 'Grunnskole' '2' 'Videregående' '3' 'Fagskole' '4' 'UH kort (til og med 4 år)' '5' 'UH lang (over 4 år) og forsker' '9' 'Uoppgitt / ingen'
+assign-labels utdniv utdnivtxt
+
+textblock
+## Bosatte etter høyeste fullførte utdanning, 1.7.2024
+«Uoppgitt / ingen» omfatter barn og innvandrere uten registrert utdanning.
+endblock
+tabulate utdniv, missing
+
+// --- Del 2: kontroll etter alder ---
+import fdb/BEFOLKNING_FOEDSELS_AAR_MND as faar_mnd
+generate alder = 2024 - int(faar_mnd / 100)
+generate aldersgr = '1'
+replace aldersgr = '2' if alder >= 16
+replace aldersgr = '3' if alder >= 25
+replace aldersgr = '4' if alder >= 67
+replace aldersgr = '9' if sysmiss(alder)
+define-labels aldersgrtxt '1' 'Under 16 år' '2' '16–24 år' '3' '25–66 år' '4' '67 år og eldre' '9' 'Ukjent'
+assign-labels aldersgr aldersgrtxt
+
+textblock
+## Utdanningsnivå etter aldersgruppe (radprosent)
+**Forventet:** Under 16 år er nesten alle i «Uoppgitt / ingen». Blant 25–66 år er «Uoppgitt / ingen» en liten
+andel, og består mest av innvandrere uten registrert utdanning. Raden «Ukjent» alder er tom eller nesten tom.
+endblock
+tabulate aldersgr utdniv, rowpct missing
+
+citation

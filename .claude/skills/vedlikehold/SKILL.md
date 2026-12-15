@@ -44,7 +44,7 @@ Se etter:
 Rekkefølge:
 1. Det som kan gi **feil resultat uten at det synes** (P1 i testlisten, feil i verktøy eller snutter).
 2. Det som **blokkerer annet** (f.eks. TESTLOGG 1.9: antakelsen om `recode` som omkodingsverktøyene bygger på).
-3. Det som **stopper skript** (P2), og ventende metadata-PR-er.
+3. Det som **stopper skript** (P2), og metadata-issues og grunnkrets-PR-er som venter.
 4. **Raske gevinster** (nyhetsissues som bare trenger «ingen handling», små rettelser).
 5. Kvalitetssjekk (P3) og ønskelisten i `kodesnutter/README.md`.
 
